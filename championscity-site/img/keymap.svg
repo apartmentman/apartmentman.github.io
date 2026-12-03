@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR',sans-serif">
+<rect width="640" height="420" fill="#ffffff"/>
+<path d="M80 60 L560 44 L586 360 L96 372 Z" fill="#faf8f3" stroke="#ddd8ca" stroke-dasharray="5 4"/>
+<g transform="translate(210 300) rotate(-8)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="195" y="293" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="210" y="304" text-anchor="middle" font-size="9" fill="#fff">101동</text>
+<g transform="translate(150 200) rotate(6)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="135" y="193" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="150" y="204" text-anchor="middle" font-size="9" fill="#fff">102동</text>
+<g transform="translate(190 110) rotate(-4)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="175" y="103" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="190" y="114" text-anchor="middle" font-size="9" fill="#fff">103동</text>
+<g transform="translate(300 120) rotate(8)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="285" y="113" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="300" y="124" text-anchor="middle" font-size="9" fill="#fff">104동</text>
+<g transform="translate(320 220) rotate(-6)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="305" y="213" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="320" y="224" text-anchor="middle" font-size="9" fill="#fff">105동</text>
+<g transform="translate(400 100) rotate(4)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="385" y="93" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="400" y="104" text-anchor="middle" font-size="9" fill="#fff">106동</text>
+<g transform="translate(300 310) rotate(10)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="285" y="303" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="300" y="314" text-anchor="middle" font-size="9" fill="#fff">107동</text>
+<g transform="translate(430 330) rotate(-6)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="415" y="323" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="430" y="334" text-anchor="middle" font-size="9" fill="#fff">108동</text>
+<g transform="translate(470 215) rotate(8)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="455" y="208" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="470" y="219" text-anchor="middle" font-size="9" fill="#fff">109동</text>
+<g transform="translate(410 190) rotate(-4)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="395" y="183" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="410" y="194" text-anchor="middle" font-size="9" fill="#fff">110동</text>
+<g transform="translate(490 150) rotate(6)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="475" y="143" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="490" y="154" text-anchor="middle" font-size="9" fill="#fff">111동</text>
+<g transform="translate(470 80) rotate(-6)"><path d="M-16 -22 h10 v9 h13 v-9 h10 v22 h9 v9 h-9 v22 h-10 v-9 h-13 v9 h-10 v-22 h-9 v-9 h9 z" fill="#e6e0d2" stroke="#c9c1b0"/></g>
+<rect x="455" y="73" width="30" height="15" rx="2" fill="#2b2b2b"/><text x="470" y="84" text-anchor="middle" font-size="9" fill="#fff">112동</text>
+<g transform="translate(560 90)"><circle r="14" fill="none" stroke="#b9b3a5"/><path d="M0 -8 L3 4 L0 1 L-3 4 Z" fill="#b22a19"/></g>
+</svg>

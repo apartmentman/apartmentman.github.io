@@ -4052,7 +4052,6 @@ $("#aClear").addEventListener("click", () => {
       });
       ctas.forEach(function (c) { c.setAttribute("data-unit", d.type); });
       var img = box.querySelector(".sp-planbox img");
-      if (img && d.img) img.src = d.img;
       if (img) img.alt = d.type + " 타입 평면도 (연출 이미지)";
     }
 
