@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="naver-site-verification" content="a40bc2ed7b0b89fa67385b493139ade7b858bca8" />
 <title>아파트맨 | 광주·전남 아파트 분양·청약 안내</title>
-<meta name="description" content="광주·전남 아파트 분양·청약 정보를 정리해 안내하는 아파트맨입니다. 송암공원 중흥S-클래스 SK VIEW, 첨단3지구 A6BL 제일풍경채, 챔피언스시티 분양 안내와 상담을 도와드립니다." />
+<meta name="description" content="광주 아파트맨. 송암공원 중흥S클래스 SK VIEW·첨단3지구 제일풍경채·올 뉴 챔피언스시티 분양 정보와 방문예약 1800-6589." />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:title" content="아파트맨 | 광주·전남 아파트 분양·청약 안내" />
 <meta property="og:description" content="광주·전남 아파트 분양·청약 정보를 정리해 안내하는 아파트맨입니다." />
 <meta property="og:type" content="website" />
@@ -65,6 +68,43 @@
       "author": { "@id": "https://apartmentman.github.io/#organization" },
       "publisher": { "@id": "https://apartmentman.github.io/#organization" },
       "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://apartmentman.github.io/#faq",
+      "isPartOf": { "@id": "https://apartmentman.github.io/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "방문예약은 어떻게 신청하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "각 단지 홈페이지의 방문예약에서 원하는 날짜와 시간(10:00~18:00, 30분 단위)을 고르거나 대표번호 1800-6589로 전화 주시면 됩니다. 예약이 접수되면 담당자가 확인 후 연락드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "지금 분양 중인 단지는 어디인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "광주 남구 송하동의 송암공원 중흥S클래스 SK VIEW(1,575세대), 광주 북구 첨단3지구 A6BL 제일풍경채(638세대), 올 뉴 챔피언스시티 1차(3,216세대) 분양을 안내하고 있습니다. 각 단지 페이지에서 평면도와 분양 조건을 확인하실 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "상담과 방문예약에 비용이 드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "분양 상담과 방문예약은 무료로 진행됩니다. 계약 여부와 관계없이 단지 정보와 분양 조건을 안내해 드립니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "청약통장이 없어도 상담받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 청약 자격과 계약 조건은 단지와 타입에 따라 다르므로, 먼저 1800-6589로 상담하시면 본인 상황에 맞는 조건을 확인하실 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입주 예정 시기는 언제인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "송암공원 중흥S클래스 SK VIEW는 2027년 12월, 첨단3지구 A6BL 제일풍경채는 2029년 8월 입주 예정입니다. 사업 일정에 따라 달라질 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "분양가와 계약 조건은 어디서 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "분양가와 계약 조건은 입주자모집공고를 기준으로 안내하며, 잔여 세대와 계약 조건은 수시로 달라지므로 계약 전 1800-6589 상담으로 최신 조건을 확인하시기 바랍니다. 송암공원은 1차 계약금 500만 원 정액제·선착순 동·호수 지정, 제일풍경채는 분양가상한제 적용·선착순 동·호지정계약으로 진행되고 있습니다." }
+        }
+      ]
     }
   ]
 }
@@ -136,6 +176,29 @@
     font-weight:700;padding:13px 22px;border-radius:10px;font-size:15px;
   }
   .blogline a:hover{background:#02b350}
+  .guide{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 26px}
+  .guide h2{font-size:22px;margin:0 0 8px;letter-spacing:-.4px;line-height:1.4}
+  .guide .guide-lead{margin:0 0 20px;color:var(--muted);font-size:15px}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));counter-reset:step}
+  .steps li{position:relative;padding:15px 16px 15px 50px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .steps strong{display:block;font-size:15px;margin-bottom:3px}
+  .steps span{font-size:13.5px;color:var(--muted);line-height:1.6}
+  .guide-h3{font-size:16px;margin:30px 0 10px}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .guide table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  .guide thead th{background:#eef3f9;color:var(--navy);font-size:13px;text-align:left;padding:10px 12px;white-space:nowrap}
+  .guide th,.guide td{border-top:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top;line-height:1.6}
+  .guide tbody th{color:var(--navy-soft);font-weight:700;white-space:nowrap;background:#fbfcfe}
+  .guide td{color:var(--muted)}
+  .guide td a{color:var(--navy-soft);font-weight:700}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{position:relative;cursor:pointer;padding:14px 30px 14px 0;font-size:15px;font-weight:700;line-height:1.5;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:6px;top:11px;color:var(--gold);font-size:19px;font-weight:700}
+  .faq details[open] summary::after{content:"−"}
+  .faq p{margin:0;padding:0 0 16px;color:var(--muted);font-size:14px;line-height:1.75}
   .info{margin:38px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px}
   .info h3{font-size:16px;margin:0 0 12px}
   .info ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
@@ -189,6 +252,79 @@
     <div class="blogline">
       <a href="https://blog.naver.com/realnest" rel="noopener">네이버 블로그에서 분양 소식 보기</a>
     </div>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="section-label">분양 안내</div>
+      <h2 id="guide-title">광주·전남 아파트 분양, 이렇게 진행됩니다</h2>
+      <p class="guide-lead">방문예약부터 현장 상담, 청약·계약까지 순서대로 안내해 드립니다. 궁금한 점은 대표번호 1800-6589로 바로 문의하실 수 있습니다.</p>
+      <ol class="steps">
+        <li><strong>방문예약</strong><span>단지 홈페이지에서 날짜와 시간(10:00~18:00, 30분 단위)을 고르거나 1800-6589로 전화 주세요.</span></li>
+        <li><strong>현장 상담</strong><span>담당자가 확인 후 연락드리고, 방문 일정과 함께 단지·평면·분양 조건을 안내해 드립니다.</span></li>
+        <li><strong>청약·계약</strong><span>타입과 동·호수를 정하고 입주자모집공고 기준으로 청약과 계약을 진행합니다.</span></li>
+        <li><strong>입주 안내</strong><span>계약 이후 일정과 잔금, 입주 절차를 담당자가 계속 안내해 드립니다.</span></li>
+      </ol>
+
+      <h3 class="guide-h3">단지 한눈에 보기</h3>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">광주 아파트맨이 안내하는 단지 비교</caption>
+          <thead>
+            <tr><th scope="col">단지</th><th scope="col">위치</th><th scope="col">규모</th><th scope="col">타입</th><th scope="col">입주 예정</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://apartmentman.github.io/Songam-skview/">송암공원 중흥S클래스 SK VIEW</a></th>
+              <td>광주 남구 송하동 177-5번지 일원</td>
+              <td>지하 3층~지상 27층, 17개동 1,575세대</td>
+              <td>전용 84㎡A·B·C, 108㎡</td>
+              <td>2027년 12월</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://apartmentman.github.io/Jeil-cheomdan3/">첨단3지구 A6BL 제일풍경채</a></th>
+              <td>광주 북구 첨단3지구 A6블록(월출동)</td>
+              <td>지하 1층~지상 20층, 11개동 638세대</td>
+              <td>전용 84㎡A·B, 115㎡A, 129㎡A</td>
+              <td>2029년 8월</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://apartmentman.github.io/championscity-site/">올 뉴 챔피언스시티 1차</a></th>
+              <td>광주 북구 임동 100-1 일원(서림로 60)</td>
+              <td>지하 3층~지상 49층, 12개동, 1차 3,216세대</td>
+              <td>전용 84㎡A~F, 103·112·128㎡, 펜트하우스</td>
+              <td>2030년 11월</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">자주 묻는 질문</h3>
+      <div class="faq">
+        <details>
+          <summary>방문예약은 어떻게 신청하나요?</summary>
+          <p>각 단지 홈페이지의 방문예약에서 원하는 날짜와 시간(10:00~18:00, 30분 단위)을 고르거나 대표번호 1800-6589로 전화 주시면 됩니다. 예약이 접수되면 담당자가 확인 후 연락드립니다.</p>
+        </details>
+        <details>
+          <summary>지금 분양 중인 단지는 어디인가요?</summary>
+          <p>광주 남구 송하동의 송암공원 중흥S클래스 SK VIEW(1,575세대), 광주 북구 첨단3지구 A6BL 제일풍경채(638세대), 올 뉴 챔피언스시티 1차(3,216세대) 분양을 안내하고 있습니다. 각 단지 페이지에서 평면도와 분양 조건을 확인하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>상담과 방문예약에 비용이 드나요?</summary>
+          <p>분양 상담과 방문예약은 무료로 진행됩니다. 계약 여부와 관계없이 단지 정보와 분양 조건을 안내해 드립니다.</p>
+        </details>
+        <details>
+          <summary>청약통장이 없어도 상담받을 수 있나요?</summary>
+          <p>네. 청약 자격과 계약 조건은 단지와 타입에 따라 다르므로, 먼저 1800-6589로 상담하시면 본인 상황에 맞는 조건을 확인하실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>입주 예정 시기는 언제인가요?</summary>
+          <p>송암공원 중흥S클래스 SK VIEW는 2027년 12월, 첨단3지구 A6BL 제일풍경채는 2029년 8월 입주 예정입니다. 사업 일정에 따라 달라질 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>분양가와 계약 조건은 어디서 확인하나요?</summary>
+          <p>분양가와 계약 조건은 입주자모집공고를 기준으로 안내하며, 잔여 세대와 계약 조건은 수시로 달라지므로 계약 전 1800-6589 상담으로 최신 조건을 확인하시기 바랍니다. 송암공원은 1차 계약금 500만 원 정액제·선착순 동·호수 지정, 제일풍경채는 분양가상한제 적용·선착순 동·호지정계약으로 진행되고 있습니다.</p>
+        </details>
+      </div>
+    </section>
 
     <div class="info">
       <h3>상담 안내</h3>
