@@ -924,8 +924,12 @@ input[type="date"].inp{color:#111}
   .hero-thm{bottom:66px;gap:6px}
   .hero-thm button{width:56px;height:28px}
   .hp-split{grid-template-columns:1fr !important;grid-template-rows:38% 1fr}
-  .hp-split .hp-media{grid-column:1;grid-row:1}
-  .hp-split .hp-txt{grid-column:1;grid-row:2;padding:26px 20px 34px}
+  .hp-split .hp-media,
+  .hp-split.media-left .hp-media,
+  .hp-split.media-right .hp-media{grid-column:1 !important;grid-row:1 !important;order:0 !important}
+  .hp-split .hp-txt,
+  .hp-split.media-left .hp-txt,
+  .hp-split.media-right .hp-txt{grid-column:1 !important;grid-row:2 !important;order:1 !important;padding:26px 20px 34px}
   .hp-title{font-size:clamp(24px,7.4vw,34px)}
   .hp-sub2{font-size:13px;margin-top:8px}
   .hp-shots{margin-top:18px;gap:8px;overflow-x:auto;padding-bottom:4px}
