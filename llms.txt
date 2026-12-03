@@ -1,7 +1,7 @@
 # 광주 아파트맨 (아파트맨)
 
 > 광주·전남 아파트 분양·청약 정보를 정리해 안내하는 '광주 아파트맨'의 공식 안내 허브입니다.
-> 현재 송암공원 중흥S클래스 SK VIEW와 첨단3지구 A6BL 제일풍경채 두 단지의 분양 안내 페이지를 운영하며,
+> 현재 송암공원 중흥S클래스 SK VIEW, 첨단3지구 A6BL 제일풍경채, 챔피언스시티 세 단지의 분양 안내 페이지를 운영하며,
 > 단지 정보·평면도·방문예약·상담을 한곳에서 연결합니다.
 
 - 운영자: 광주 아파트맨 (아파트맨)
@@ -17,6 +17,7 @@
 - 홈(허브): https://apartmentman.github.io/ — 단지 목록과 상담 안내
 - 송암공원 중흥S클래스 SK VIEW: https://apartmentman.github.io/Songam-skview/ — 단지 소개, 타입별 평면도, 방문예약
 - 첨단3지구 A6BL 제일풍경채: https://apartmentman.github.io/Jeil-cheomdan3/ — 사업개요, 타입별 평면도, 방문예약
+- 챔피언스시티: https://apartmentman.github.io/championscity-site/ — 단지 소개, 타입별 평면, 입지·랜드마크, 방문예약
 - 송암공원 요약(llms.txt): https://apartmentman.github.io/Songam-skview/llms.txt
 - 제일풍경채 요약(llms.txt): https://apartmentman.github.io/Jeil-cheomdan3/llms.txt
 
@@ -43,9 +44,19 @@
 - 견본주택: 전남광주통합특별시 서구 마륵동 164-8
 - 상세: https://apartmentman.github.io/Jeil-cheomdan3/
 
+### 챔피언스시티
+
+- 위치: 전남광주통합특별시 북구 서림로 60 (현장)
+- 규모: 지하 3층~지상 49층, 12개동, 총 4,315세대 중 1차 3,216세대
+- 타입: 전용 84·103·112·128㎡ 및 펜트하우스(PENT)
+- 입주예정: 2030년 11월
+- 시행: ㈜챔피언스시티복합개발피에프브이 / 시공: 우미건설㈜, ㈜신영씨앤디
+- 특징: 광주 최초 복합도시 MXD(미래복합도시) 콘셉트의 대단지
+- 상세: https://apartmentman.github.io/championscity-site/
+
 ## 방문예약 · 상담
 
-- 두 단지 모두 각 단지 페이지의 방문예약 폼에서 날짜와 시간(10:00~18:00, 30분 단위)을 선택해 신청할 수 있습니다.
+- 세 단지 모두 각 단지 페이지의 방문예약 폼에서 날짜와 시간(10:00~18:00, 30분 단위)을 선택해 신청할 수 있습니다.
 - 신청 시 이름·연락처·방문 희망 일시를 수집하며, 목적은 방문예약 접수와 분양 상담 안내입니다. 문의 1800-6589 / realnest@naver.com.
 - 전화 상담은 대표번호 1800-6589로 연결됩니다.
 
