@@ -327,7 +327,6 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .qb:hover{transform:translateY(-2px)}
 .qb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 .qb.q-tel{background:var(--red)}
-.qb.q-yt{background:#1c1c1c}
 .qb.q-pop{background:var(--red);font-family:"Noto Sans KR",sans-serif;font-size:9px;letter-spacing:-.02em;line-height:1.25;text-align:center;font-weight:700}
 .qb.q-top{background:#fff;color:#222}
 .qb.q-top svg{stroke-width:1.8}
@@ -863,7 +862,6 @@ input[type="date"].inp{color:#111}
 @media (max-width:1440px){
   :root{--hd:96px}
   .gnb > ul > li > a{font-size:13.5px;padding:0 8px}
-  .gnb > ul > li:last-child{display:none}
   .cta-arrow{margin-right:16px}
   .cta{padding:0 15px;font-size:14px;height:40px}
   .cta-arrow{width:46px;height:40px;margin-right:20px}
@@ -1044,6 +1042,355 @@ input[type="date"].inp{color:#111}
   *{animation-duration:.001s !important;transition-duration:.001s !important}
   #fp{scroll-behavior:auto}
 }
+/* =====================================================================
+   13. 서브 페이지 (사업안내 / 마스터 플랜 / 평면안내 / 단지안내)
+   ===================================================================== */
+html.sub-open{--hd:92px;overflow:hidden}
+html.sub-open #fp{visibility:hidden}
+html.sub-open #hdr{height:var(--hd);color:var(--ink);background:#fff;border-bottom:1px solid #ebe9e4}
+html.sub-open #hdr::after{opacity:0}
+html.sub-open #hdr .logo svg{color:var(--red)}
+html.sub-open #hdr .gnb a,
+html.sub-open #hdr .hd-tel,
+html.sub-open #hdr .logo{text-shadow:none}
+html.sub-open .side-nav,
+html.sub-open .quick{display:none}
+html.mnav-open #hdr{background:transparent;border-color:transparent;color:#fff}
+html.mnav-open #hdr .gnb a,html.mnav-open #hdr .hd-tel,html.mnav-open #hdr .logo{color:#fff}
+
+#subApp{
+  position:fixed;inset:0;z-index:70;display:none;overflow-y:auto;overflow-x:hidden;
+  background:#fff;padding-top:var(--hd);
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+html.sub-open #subApp{display:block}
+@media (max-width:1200px){html.sub-open{--hd:78px}}
+@media (max-width:768px){html.sub-open{--hd:56px}}
+
+/* 상단 타이틀 + 탭 */
+.sp-top{border-bottom:1px solid #e8e6e1;background:#fff}
+.sp-top-in{
+  max-width:1400px;margin:0 auto;
+  padding:clamp(14px,2.2vw,26px) clamp(16px,4vw,70px);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+}
+.sp-title{font-size:clamp(20px,2vw,30px);font-weight:700;letter-spacing:-.03em;color:#111;line-height:1}
+.sp-tabs{display:none;flex-wrap:wrap;gap:clamp(10px,2.2vw,34px)}
+.sp-tabs.on{display:flex}
+.sp-tabs a{
+  position:relative;display:block;padding:4px 0 9px;
+  font-size:13.5px;color:#777;letter-spacing:-.01em;white-space:nowrap;
+  transition:color .2s;
+}
+.sp-tabs a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);
+  transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease);
+}
+.sp-tabs a:hover{color:#111}
+.sp-tabs a.on{color:#111;font-weight:600}
+.sp-tabs a.on::after{transform:scaleX(1)}
+
+/* 본문 공통 */
+#subApp .sp-in{max-width:1400px;margin:0 auto;padding:0 clamp(16px,4vw,70px)}
+.sp-page{display:none}
+.sp-page.on{display:block;animation:spFade .5s var(--ease) both}
+@keyframes spFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp-sec{padding:clamp(30px,3.6vw,54px) 0}
+.sp-sec.tight{padding-top:clamp(18px,2vw,26px)}
+.sp-sec:first-child{padding-top:clamp(24px,3vw,40px)}
+.sp-hl{
+  font-size:clamp(20px,2.05vw,33px);font-weight:700;letter-spacing:-.035em;
+  line-height:1.4;color:var(--red);
+}
+.sp-hl em{font-style:normal;font-family:"Archivo",sans-serif;letter-spacing:0}
+.sp-lead{margin-top:12px;font-size:clamp(13px,1vw,15px);color:#6b6b6b;line-height:1.85;letter-spacing:-.01em}
+.sp-h2{font-size:clamp(17px,1.5vw,22px);font-weight:700;color:#141414;letter-spacing:-.03em;line-height:1.5}
+.sp-h2 .sm{display:block;font-size:13px;font-weight:400;color:#8b8b8b;letter-spacing:-.01em;margin-bottom:9px}
+.sp-desc{font-size:14px;line-height:1.9;color:#666;letter-spacing:-.01em}
+.sp-desc b{color:#222;font-weight:600}
+
+/* 사진 밴드 */
+.sp-imgs{display:grid;gap:5px;margin-top:clamp(16px,2vw,26px)}
+.sp-imgs.c2{grid-template-columns:1fr 1fr}
+.sp-imgs.c3{grid-template-columns:repeat(3,1fr)}
+.sp-imgs.c4{grid-template-columns:repeat(4,1fr)}
+.sp-imgs figure{position:relative;margin:0;overflow:hidden;background:#eceae5}
+.sp-imgs img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .9s var(--ease)}
+.sp-imgs.wide img{aspect-ratio:16/9}
+.sp-imgs.tall img{aspect-ratio:3/4}
+.sp-imgs figure:hover img{transform:scale(1.045)}
+.sp-imgs figcaption{
+  position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.92);
+  letter-spacing:.02em;text-shadow:0 1px 5px rgba(0,0,0,.65);
+}
+
+/* 4열 텍스트 그리드 */
+.sp-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 28px;margin-top:clamp(16px,2vw,24px)}
+.sp-g4>div{padding-top:16px;border-top:1px solid #e8e6e1}
+.sp-g4 h4{font-size:15px;font-weight:700;color:#1b1b1b;letter-spacing:-.02em;line-height:1.4}
+.sp-g4 h4 span{display:block;font-size:11.5px;font-weight:400;color:#a5a29b;letter-spacing:0;margin-top:4px}
+.sp-g4 p{margin-top:10px;font-size:13.5px;line-height:1.85;color:#767676;letter-spacing:-.01em}
+
+/* 정의형 목록 */
+.sp-dl{margin-top:clamp(16px,2vw,24px);border-top:1px solid #dedbd4}
+.sp-dl .r{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #efede8}
+.sp-dl .r dt{font-size:13.5px;font-weight:600;color:var(--red);letter-spacing:-.01em;padding-top:1px}
+.sp-dl .r dd{margin:0;font-size:14.5px;line-height:1.75;color:#262626;letter-spacing:-.01em}
+.sp-dl.c2{border-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
+.sp-dl.c2 .r{grid-template-columns:118px 1fr}
+
+/* 표 */
+.sp-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px;letter-spacing:-.01em}
+.sp-table th{background:#f6f5f1;color:#3a3a3a;font-weight:600;padding:11px 8px;border:1px solid #e6e3dc;text-align:center}
+.sp-table td{padding:11px 8px;border:1px solid #ecebe6;text-align:center;color:#4a4a4a}
+.sp-table .hl{background:#fbf0ee;color:var(--red);font-weight:700}
+
+/* 안내문 */
+.sp-note{
+  position:relative;margin-top:clamp(22px,3vw,36px);background:#f7f6f2;
+  padding:18px 24px 18px 56px;font-size:11.5px;color:#9c9992;line-height:1.95;letter-spacing:-.01em;
+}
+.sp-note::before{
+  content:"i";position:absolute;left:22px;top:19px;width:19px;height:19px;border-radius:50%;
+  background:#d7d4cc;color:#fff;font-family:"Archivo",sans-serif;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* CTA */
+.sp-cta{
+  display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;
+  background:var(--red);color:#fff;font-size:14px;font-weight:600;letter-spacing:-.01em;
+  transition:background .2s,transform .2s;
+}
+.sp-cta:hover{background:var(--red-d);transform:translateY(-1px)}
+.sp-cta svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.sp-cta.ghost{background:#fff;color:#222;border:1px solid #d8d5ce}
+.sp-cta.ghost:hover{background:#f7f6f2}
+
+/* 페이지 하단 예약 스트립 */
+.sp-strip{
+  margin-top:clamp(34px,4vw,56px);background:#111;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding:clamp(22px,2.6vw,34px) clamp(20px,3vw,40px);
+}
+.sp-strip p{font-size:clamp(15px,1.35vw,20px);font-weight:600;letter-spacing:-.03em;line-height:1.5}
+.sp-strip p span{display:block;font-size:12px;font-weight:400;color:rgba(255,255,255,.6);letter-spacing:0;margin-top:6px}
+.sp-strip .btns{display:flex;gap:8px;flex-wrap:wrap}
+.sp-strip a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;font-size:13.5px;font-weight:600}
+.sp-strip a.tel{border:1px solid rgba(255,255,255,.35);color:#fff}
+.sp-strip a.tel:hover{background:rgba(255,255,255,.1)}
+.sp-strip a.book{background:var(--red);color:#fff}
+.sp-strip a.book:hover{background:var(--red-d)}
+
+/* ── 평면안내 ── */
+.sp-types{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #e3e0d8;margin-top:6px}
+.sp-types button{
+  padding:clamp(10px,1vw,14px) 2px;font-size:13.5px;color:#7a7a7a;background:#fff;
+  border-right:1px solid #e3e0d8;transition:background .2s,color .2s;
+}
+.sp-types button:last-child{border-right:0}
+.sp-types button:hover{background:#f8f7f2}
+.sp-types button.on{background:#e7e3cd;color:#2a2a2a;font-weight:700}
+.un-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(18px,2.2vw,28px)}
+.un-head .big{display:flex;align-items:baseline;gap:14px}
+.un-head .big strong{font-family:"Archivo",sans-serif;font-size:clamp(30px,3.1vw,46px);font-weight:700;color:var(--red);letter-spacing:-.01em}
+.un-head .big span{font-size:13.5px;color:#777}
+.un-head .big span b{color:#222}
+.un-head .acts{display:flex;gap:5px;flex-wrap:wrap}
+.un-head .acts a{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;
+  background:var(--red);color:#fff;font-size:12.5px;letter-spacing:-.01em;
+}
+.un-head .acts a:hover{background:var(--red-d)}
+.un-head .acts a svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.sp-areas{display:grid;grid-template-columns:repeat(5,1fr);margin-top:clamp(16px,2vw,24px);border-top:1px solid #dedbd4;border-bottom:1px solid #dedbd4}
+.sp-areas div{padding:14px 6px 14px 14px;font-size:12.5px;color:#8a8a8a;border-right:1px solid #efede8}
+.sp-areas div:last-child{border-right:0}
+.sp-areas b{display:block;font-family:"Archivo",sans-serif;font-size:15.5px;font-weight:600;color:#1d1d1d;margin-top:5px;letter-spacing:0}
+.sp-areas b em{font-style:normal;font-size:11.5px;font-weight:400;color:#8a8a8a;margin-left:2px}
+.sp-planbox{
+  margin-top:clamp(18px,2.4vw,30px);border:1px solid #eae7e0;background:#fff;
+  padding:clamp(14px,2.6vw,40px);position:relative;
+}
+.sp-planbox .tag{
+  position:absolute;right:0;top:0;background:#6f6f6f;color:#fff;font-size:11.5px;
+  padding:10px 16px;letter-spacing:-.01em;
+}
+.sp-planbox img{display:block;width:100%;max-width:1000px;margin:0 auto;height:auto}
+.sp-keymap{margin-top:8px;border:1px solid #eae7e0;padding:clamp(10px,2vw,26px) clamp(10px,2vw,26px) 6px}
+.sp-keymap .cap{font-family:"Archivo",sans-serif;font-size:12px;letter-spacing:.16em;color:#9c988f;margin-bottom:6px}
+.sp-keymap svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+
+/* ── 마스터 플랜 (풀블리드 스플릿) ── */
+.sp-split{display:grid;grid-template-columns:minmax(320px,38%) 1fr;min-height:calc(100vh - var(--hd));background:var(--cream)}
+.sp-split .txt{
+  padding:clamp(28px,4vw,64px) clamp(22px,3.4vw,56px) clamp(28px,4vw,56px) clamp(22px,5vw,86px);
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.6vw,20px);
+  background:#fbfaf7;
+}
+.sp-split .txt .kick{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--red)}
+.sp-split .txt h2{font-size:clamp(20px,1.9vw,29px);font-weight:700;line-height:1.4;letter-spacing:-.035em;color:#111}
+.sp-split .txt p{font-size:13.5px;line-height:1.95;color:#5f5f5f;letter-spacing:-.01em}
+.sp-split .txt p b{color:#1b1b1b;font-weight:600}
+.sp-split .pic{position:relative;overflow:hidden;background:#ddd}
+.sp-split .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-split .pic .pin{
+  position:absolute;transform:translate(-50%,-100%);
+  background:var(--red);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+  padding:5px 9px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.25);
+}
+.sp-split .pic .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--red);border-bottom:0}
+.sp-num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#e8e5de;border:1px solid #e8e5de;margin-top:clamp(18px,2.4vw,28px)}
+.sp-num-grid .it{background:#fff;padding:clamp(16px,1.8vw,24px) clamp(14px,1.6vw,20px)}
+.sp-num-grid .it .no{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;color:var(--red);letter-spacing:.12em}
+.sp-num-grid .it h4{margin-top:8px;font-size:14.5px;font-weight:700;color:#1c1c1c;letter-spacing:-.02em}
+.sp-num-grid .it em{display:block;font-style:normal;font-family:"Archivo",sans-serif;font-size:10.5px;letter-spacing:.12em;color:#b3afa6;margin-top:4px}
+.sp-num-grid .it p{margin-top:9px;font-size:12.5px;line-height:1.8;color:#7a7a7a;letter-spacing:-.01em}
+
+/* ── 개발호재 카드 ── */
+.sp-card{border:1px solid #eae7e0;padding:clamp(16px,2.4vw,34px);margin-top:clamp(16px,2vw,26px);background:#fff}
+.sp-card .card-head{border-bottom:1px solid #efede8;padding-bottom:14px}
+.sp-card .card-head p{font-size:13px;color:#777;letter-spacing:-.01em}
+.sp-card .card-head h3{margin-top:6px;font-size:clamp(17px,1.6vw,24px);font-weight:700;letter-spacing:-.035em;color:#141414;line-height:1.4}
+.sp-card .grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(16px,2.4vw,30px);margin-top:clamp(16px,2vw,24px)}
+.sp-timeline{display:flex;flex-direction:column;gap:0;margin-top:14px}
+.sp-timeline .st{display:flex;align-items:center;gap:12px;padding:9px 0}
+.sp-timeline .st+.st{border-top:1px dashed #e6e3dc}
+.sp-timeline .st b{font-size:13px;color:#333;font-weight:600;letter-spacing:-.01em;flex:1}
+.sp-timeline .st span{font-family:"Archivo",sans-serif;font-size:12px;color:#fff;background:var(--red);padding:3px 9px;border-radius:20px;letter-spacing:.02em}
+.sp-timeline .st span.soon{background:#c9c5bb}
+.sp-bars{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sp-bars .bar{border:1px solid #ecebe6;padding:12px 14px}
+.sp-bars .bar h5{font-size:12.5px;font-weight:600;color:#333;letter-spacing:-.01em}
+.sp-bars .bar .vals{display:flex;align-items:flex-end;gap:10px;height:74px;margin-top:10px}
+.sp-bars .bar .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.sp-bars .bar .col i{display:block;width:100%;background:#3a3a3a}
+.sp-bars .bar .col.s i{background:#c9c5bb}
+.sp-bars .bar .col em{font-style:normal;font-family:"Archivo",sans-serif;font-size:10.5px;color:#8a8a8a}
+.sp-bars .bar .up{font-family:"Archivo",sans-serif;font-size:12px;color:var(--red);font-weight:600;align-self:center}
+.sp-dark{
+  margin-top:clamp(16px,2vw,26px);background:#0f1216;color:#fff;padding:clamp(18px,2.6vw,38px);
+  position:relative;overflow:hidden;
+}
+.sp-dark::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 30%, rgba(178,42,25,.42), transparent 58%);pointer-events:none;
+}
+.sp-dark>*{position:relative;z-index:1}
+.sp-dark .sm{font-size:12.5px;color:rgba(255,255,255,.62);letter-spacing:-.01em}
+.sp-dark h3{margin-top:8px;font-size:clamp(17px,1.7vw,26px);font-weight:700;letter-spacing:-.04em;line-height:1.42}
+.sp-dark .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.72)}
+.sp-chart{margin-top:18px}
+.sp-chart svg{width:100%;height:auto;display:block}
+.sp-news{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.sp-news .n{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);padding:11px 12px}
+.sp-news .n b{display:block;font-size:11.5px;color:#fff;font-weight:600}
+.sp-news .n span{display:block;font-size:10.5px;color:rgba(255,255,255,.45);font-family:"Archivo",sans-serif;margin-top:3px}
+.sp-news .n p{font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.78);margin-top:6px;letter-spacing:-.01em}
+
+/* ── 단지안내 ── */
+.sp-hero-img{margin-top:clamp(16px,2vw,24px);position:relative;overflow:hidden}
+.sp-hero-img img{display:block;width:100%;aspect-ratio:1400/620;object-fit:cover}
+.sp-hero-img .pin{
+  position:absolute;background:var(--red);color:#fff;font-size:11.5px;font-weight:600;
+  padding:5px 10px;letter-spacing:-.01em;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap;
+}
+.sp-hero-img .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--red);border-bottom:0}
+.sp-fac{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin-top:12px}
+.sp-fac figure{margin:0}
+.sp-fac img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.sp-fac figcaption{margin-top:8px;font-size:12.5px;color:#666;letter-spacing:-.01em}
+.sp-eco{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:16px}
+.sp-eco .e{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed #ecebe6}
+.sp-eco .e i{font-style:normal;font-size:12px;color:var(--red);font-weight:700;font-family:"Archivo",sans-serif;padding-top:1px}
+.sp-eco .e b{display:block;font-size:13px;font-weight:600;color:#222;letter-spacing:-.01em}
+.sp-eco .e span{display:block;font-size:12px;line-height:1.7;color:#848484;margin-top:3px;letter-spacing:-.01em}
+.sp-elev{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(14px,2.4vw,30px);margin-top:14px;align-items:start}
+.sp-elev .box{border:1px solid #eae7e0;padding:14px}
+.sp-elev .box .cap{font-family:"Archivo",sans-serif;font-size:11.5px;letter-spacing:.1em;color:#a7a39a;margin-bottom:6px}
+.sp-elev .box h5{font-size:13.5px;font-weight:700;color:#222;letter-spacing:-.01em}
+.sp-elev .box img,.sp-elev .box svg{display:block;width:100%;height:auto;margin-top:8px}
+
+/* 안내 문구 흐린 표기 */
+.sp-tiny{margin-top:10px;font-size:11px;color:#a8a49c;line-height:1.8}
+
+@media (max-width:1024px){
+  .sp-split{grid-template-columns:1fr;min-height:0}
+  .sp-split .txt{padding:30px 22px}
+  .sp-split .pic{min-height:52vw;max-height:62vh}
+  .sp-num-grid{grid-template-columns:repeat(2,1fr)}
+  .sp-g4,.sp-fac{grid-template-columns:repeat(2,1fr)}
+  .sp-news{grid-template-columns:1fr}
+  .sp-card .grid2{grid-template-columns:1fr}
+  .sp-elev{grid-template-columns:1fr}
+  .sp-dl.c2{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .sp-top-in{flex-direction:column;align-items:flex-start;gap:12px}
+  .sp-tabs{gap:14px;overflow-x:auto;width:100%;padding-bottom:2px;flex-wrap:nowrap;scrollbar-width:none}
+  .sp-tabs::-webkit-scrollbar{display:none}
+  .sp-tabs a{font-size:12.5px}
+  .sp-types{grid-template-columns:repeat(3,1fr)}
+  .sp-types button:nth-child(3n){border-right:0}
+  .sp-types button{border-bottom:1px solid #e3e0d8}
+  .sp-areas{grid-template-columns:1fr 1fr}
+  .sp-areas div{border-bottom:1px solid #efede8;padding:11px 0}
+  .sp-imgs.c3,.sp-imgs.c4,.sp-fac{grid-template-columns:1fr 1fr}
+  .sp-g4{grid-template-columns:1fr 1fr;gap:18px 16px}
+  .sp-dl .r{grid-template-columns:1fr;gap:4px}
+  .sp-dl.c2 .r{grid-template-columns:1fr}
+  .sp-eco{grid-template-columns:1fr}
+  .sp-bars{grid-template-columns:1fr}
+  .sp-strip{flex-direction:column;align-items:flex-start}
+  .sp-strip .btns{width:100%}
+  .sp-strip a{flex:1;justify-content:center}
+  .un-head .acts{width:100%}
+  .un-head .acts a{flex:1;justify-content:center}
+  .sp-note{padding:16px 16px 16px 46px;font-size:11px}
+  .sp-note::before{left:16px;top:16px}
+}
+
+/* ── 하이엔드 라이프 (좌우 교차) ── */
+.sp-life{display:flex;flex-direction:column}
+.sp-life .row{
+  display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(20px,3.6vw,58px);align-items:center;
+  padding:clamp(22px,3.2vw,44px) 0;border-top:1px solid #eceae4;
+}
+.sp-life .row:first-child{border-top:0;padding-top:clamp(8px,1.4vw,16px)}
+.sp-life .row.rev .pic{order:2}
+.sp-life .pic{margin:0;position:relative;overflow:hidden;background:#eee}
+.sp-life .pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1s var(--ease)}
+.sp-life .row:hover .pic img{transform:scale(1.035)}
+.sp-life .pic::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--bar,var(--red))}
+.sp-life .txt .kick{
+  font-family:"Archivo",sans-serif;font-size:11.5px;letter-spacing:.18em;color:#b8b3a9;
+  display:flex;align-items:center;gap:8px;
+}
+.sp-life .txt .kick span{color:#d5d0c5;font-weight:600}
+.sp-life h3{
+  font-family:"Archivo",sans-serif;font-size:clamp(19px,1.95vw,29px);font-weight:700;
+  letter-spacing:.01em;color:var(--red);line-height:1.2;margin-top:10px;
+}
+.sp-life h3 em{font-style:normal}
+.sp-life .lead{margin-top:10px;font-size:clamp(15px,1.2vw,18.5px);font-weight:600;color:#1b1b1b;letter-spacing:-.035em;line-height:1.55}
+.sp-life ul{margin-top:16px;display:flex;flex-direction:column;gap:7px}
+.sp-life li{font-size:13.5px;color:#6d6d6d;line-height:1.65;padding-left:12px;position:relative;letter-spacing:-.01em}
+.sp-life li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#c9c4b9}
+@media (max-width:900px){
+  .sp-life .row{grid-template-columns:1fr;gap:16px}
+  .sp-life .row.rev .pic{order:0}
+}
+
+/* 단지안내: 층별 계획도 (전체 폭) */
+.sp-planfull{border:1px solid #eae7e0;padding:clamp(12px,1.8vw,22px);margin-top:clamp(10px,1.4vw,16px);background:#fff}
+.sp-planfull .cap{font-family:"Archivo",sans-serif;font-size:11.5px;letter-spacing:.14em;color:#a9a59b;margin-bottom:8px}
+.sp-planfull h5{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#333;letter-spacing:-.01em}
+.sp-planfull h5 .tag{display:inline-block;background:#6f6f6f;color:#fff;font-size:12.5px;font-family:"Archivo",sans-serif;padding:5px 11px;letter-spacing:.04em}
+.sp-planfull img{display:block;width:100%;max-width:1020px;margin:10px auto 0}
+
+/* 서브페이지 위 전체메뉴는 불투명 배경(뒤 본문 비침 방지) */
+#mnav{background:#0c0c0c}
+
 </style>
 </head>
 <body>
@@ -1499,6 +1846,1110 @@ input[type="date"].inp{color:#111}
 
 </main>
 
+<!-- ══════════════════ 서브 페이지 레이어 ══════════════════ -->
+<div id="subApp" aria-hidden="true">
+  <div class="sp-top">
+    <div class="sp-top-in">
+      <h1 class="sp-title" id="spTitle">사업안내</h1>
+      <nav class="sp-tabs on" data-group="about" aria-label="사업안내 메뉴">
+        <a href="#/about/overview" data-page="overview">사업개요</a>
+        <a href="#/about/environment" data-page="environment">사업지 안내</a>
+        <a href="#/about/life" data-page="life">하이엔드 라이프</a>
+        <a href="#/about/news" data-page="news">개발호재</a>
+      </nav>
+      <nav class="sp-tabs" data-group="master" aria-label="마스터 플랜 메뉴">
+        <a href="#/master/mxd" data-page="mxd">복합용도개발(MXD)</a>
+        <a href="#/master/thehyundai" data-page="thehyundai">더현대 광주</a>
+      </nav>
+      <nav class="sp-tabs" data-group="plan" aria-label="평면안내 메뉴">
+        <a href="#/plan/84" data-page="84">84㎡</a>
+        <a href="#/plan/103" data-page="103">103㎡</a>
+        <a href="#/plan/112" data-page="112">112㎡</a>
+        <a href="#/plan/128" data-page="128">128㎡</a>
+        <a href="#/plan/pent" data-page="pent">PENTHOUSE</a>
+      </nav>
+      <nav class="sp-tabs" data-group="complex" aria-label="단지안내 메뉴">
+        <a href="#/complex/design" data-page="design">단지설계</a>
+        <a href="#/complex/chart" data-page="chart">단지배치도</a>
+        <a href="#/complex/community" data-page="community">커뮤니티</a>
+        <a href="#/complex/system" data-page="system">시스템</a>
+        <a href="#/complex/homeniq" data-page="homeniq">홈 플랫폼 홈닉</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ─────────── 사업안내 · 사업개요 ─────────── -->
+  <section class="sp-page" id="p-overview" data-group="about" data-name="사업개요">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <div class="sp-hero-img">
+          <img src="img/aerial_golden.jpg" alt="골든아워에 내려다본 챔피언스시티 단지 조감도 (연출 이미지)">
+          <span class="pin" style="left:23%;top:26%">2차 (예정)</span>
+          <span class="pin" style="left:70%;top:17%">1차 3,216세대</span>
+          <span class="pin" style="left:34%;top:76%">더현대 광주 2029년 개장 예정 (현재 공사중)</span>
+        </div>
+      </div>
+
+      <div class="sp-sec tight">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--red);padding-top:clamp(16px,2vw,24px)">
+          <h2 class="sp-h2" style="font-size:clamp(22px,2.4vw,34px);letter-spacing:-.04em">챔피언스시티 1차</h2>
+          <a class="sp-cta" href="tel:1800-6589">분양문의 1800-6589
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
+
+        <dl class="sp-dl c2">
+          <div class="r"><dt>사업명</dt><dd>챔피언스시티 1차</dd></div>
+          <div class="r"><dt>사업위치</dt><dd>광주광역시 북구 서림로 60</dd></div>
+          <div class="r"><dt>규모</dt><dd>지하 3층 ~ 지상 49층, 12개동</dd></div>
+          <div class="r"><dt>건축규모</dt><dd>전용면적 84·103·112·128·200~214㎡ · 총 4,315세대 중 1차 3,216세대</dd></div>
+          <div class="r"><dt>시행</dt><dd>㈜챔피언스시티복합개발피에프브이</dd></div>
+          <div class="r"><dt>시공</dt><dd>우미건설㈜, ㈜신영씨앤디</dd></div>
+        </dl>
+
+        <div class="sp-note">
+          ※ 본 사이트에 표시된 마감재, 조경, 단지 시설 등 모든 사항은 인허가, 설계, 법규 등의 변경에 따라 실제 시공 시 내용이 달라질 수 있습니다.<br>
+          ※ 사업지 외의 기타 획지와 연결된 입체보행교 등은 계획안이 변경되거나, 설치되지 않을 수 있습니다.<br>
+          ※ 본 사이트는 제작 과정상의 오류나 편집상의 오해가 있을 수 있으므로, 최종 확인은 분양 사무실이나 견본주택을 통해 직접 확인해 주시기 바랍니다.<br>
+          ※ 본 사이트에 포함된 이미지와 자료의 저작권은 당사에 있으며, 사전 동의 없는 무단 재사용, 배포 및 편집 가공을 금합니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>챔피언스시티 1차 분양 안내<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 계약조건 안심보장제</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 사업안내 · 사업지 안내 ─────────── -->
+  <section class="sp-page" id="p-environment" data-group="about" data-name="사업지 안내">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">세상 모든 도시 위에 <em>CHAMPIONS CITY</em></h2>
+        <p class="sp-lead">그 어떤 도시와도 비교할 수 없는, 광주의 새 자부심이 될 미래복합도시가 광주 최중심에 찾아옵니다.</p>
+
+        <figure style="margin:clamp(16px,2.4vw,28px) 0 0">
+          <img src="img/map_gwangju.svg" alt="챔피언스시티 사업지와 광주 주요 거점을 표시한 지역도" style="display:block;width:100%;height:auto">
+        </figure>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">광주의 새 시대를 여는 새로운 랜드마크</span>교통 · 상업 · 문화가 만나는 광주의 최중심</h2>
+        <dl class="sp-dl">
+          <div class="r"><dt>최중심 입지</dt><dd>광주의 주요 거점을 차량 약 15분 이내로 접근할 수 있는 최중심 입지</dd></div>
+          <div class="r"><dt>최중심 교통</dt><dd>서광주IC, 죽봉대로, 무진대로 등 광주 시내외 어디든 쾌속 이동</dd></div>
+          <div class="r"><dt>최중심 생활</dt><dd>상업 인프라, 교육, 의료, 공원, 행정 등 도시기반시설 이용 편리</dd></div>
+          <div class="r"><dt>최중심 비전</dt><dd>광천동 재개발(예정), 광천 터미널 개발사업(예정), 상무광천선(예정)</dd></div>
+        </dl>
+        <div class="sp-imgs c2 wide">
+          <figure><img src="img/plaza.jpg" alt="상업·문화 시설이 어우러진 단지 광장 (연출 이미지)"><figcaption>상업·문화</figcaption></figure>
+          <figure><img src="img/aerial_night.jpg" alt="도심과 연결된 단지 야경 조감 (연출 이미지)"><figcaption>도심 연결</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">주거, 교육, 상업, 업무, 문화가 하나로 어우러진 도시</span>광주 최초 복합용도개발(MXD)</h2>
+        <dl class="sp-dl">
+          <div class="r"><dt>15분 도시</dt><dd>주요 시설을 도시 중심부에 배치하여 도보 15분으로 연결하는 어반코어 설계</dd></div>
+          <div class="r"><dt>더현대 광주</dt><dd>더현대 서울의 약 1.4배 규모, 압도적 스케일의 광주 최초 복합쇼핑몰</dd></div>
+          <div class="r"><dt>챔피언스몰</dt><dd>광주 신세계백화점급 규모, 영풍문고·종로엠스쿨 입점 예정인 복합상업시설</dd></div>
+          <div class="r"><dt>문화공원</dt><dd>산책하며 다양한 문화를 즐기는 약 10,000평, 축구장 5개 규모의 공원</dd></div>
+          <div class="r"><dt>초등학교(신설)</dt><dd>차 없는 보행동선으로 아이의 안전과 부모의 안심을 더하는 통학길</dd></div>
+        </dl>
+
+        <div style="overflow-x:auto">
+          <table class="sp-table">
+            <thead>
+              <tr><th>구분</th><th>구성</th><th>핵심 포인트</th><th>토지용도</th><th>차이점</th></tr>
+            </thead>
+            <tbody>
+              <tr class="hl">
+                <td><b>복합용도개발</b></td><td>주거 + 교육 + 상업<br>업무 + 문화 + 공공</td>
+                <td>도시의 중심,<br>생활·문화·업무가 한 곳에서,<br>새로운 라이프스타일의 허브</td>
+                <td>지구단위계획구역<br><span style="font-size:11.5px">(약 9만평 규모의 도시 계획)</span></td>
+                <td>도시 전체의<br>미래가치</td>
+              </tr>
+              <tr>
+                <td><b>주상복합</b></td><td>주거 + 상업</td>
+                <td>편리한 생활, 원스톱 라이프,<br>프라이빗 커뮤니티</td>
+                <td>상업지역 또는 준주거지역<br><span style="font-size:11.5px">(한정된 부지 내 주거중심)</span></td>
+                <td>단지 중심의<br>생활가치</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sp-note">
+          ※ 상기 지역도는 실제 지형과 차이가 있을 수 있으며, 소비자의 이해를 돕기 위한 이미지입니다.<br>
+          ※ 사업지 인근 부지의 개발사업과 관련된 사항은 예정된 계획으로 각 지자체 및 개발주체, 관계기관의 사정에 따라 변경될 수 있습니다.<br>
+          ※ 상무광천선 예정사항은 예비타당성 조사 등 진행과정에서 노선 및 역사계획이 변경·취소될 수 있습니다.<br>
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>현장 방문 상담을 예약으로 준비했습니다<span>광주광역시 북구 서림로 60 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 사업안내 · 하이엔드 라이프 ─────────── -->
+  <section class="sp-page" id="p-life" data-group="about" data-name="하이엔드 라이프">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">광주에서 경험하지 못한 <em>HIGH-END LIFE</em></h2>
+        <p class="sp-lead">다이닝부터 시스템, 교육, 메디컬, 커뮤니티까지 삶의 품격을 높이는 수준 높은 일상이 펼쳐집니다.</p>
+      </div>
+
+      <div class="sp-life">
+        <article class="row">
+          <figure class="pic" style="--bar:#b22a19"><img src="img/aerial_night.jpg" alt="야경으로 빛나는 초고층 단지 조감도 (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>01</span></p>
+            <h3><em>LANDMARK</em> LIFE</h3>
+            <p class="lead">광주의 랜드마크가 될<br>초대형 복합도시</p>
+            <ul>
+              <li>광주 최초의 복합도시(MXD)</li>
+              <li>광주 최고 높이 49층</li>
+              <li>광주 최대 규모 3,216세대(1차)</li>
+              <li>광주 최대 규모 커뮤니티</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row rev">
+          <figure class="pic"><img src="img/dining.jpg" alt="호텔식 다이닝 라운지 (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>02</span></p>
+            <h3><em>PREMIUM</em> LIFE</h3>
+            <p class="lead">모두가 부러워할<br>프리미엄 주거 서비스</p>
+            <ul>
+              <li>프라이빗 다이닝 라운지</li>
+              <li>호텔식 드롭오프 &amp; 로비 라운지</li>
+              <li>음식물 쓰레기 자동이송 시스템</li>
+              <li>삼성물산 주거생활 플랫폼 ‘홈닉’</li>
+              <li>청소, 운반 기능 AI 로봇 서비스 제공</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row">
+          <figure class="pic"><img src="img/garden.jpg" alt="단지 중앙 정원과 산책로 (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>03</span></p>
+            <h3><em>GREEN</em> LIFE</h3>
+            <p class="lead">도시 어디를 가더라도<br>힐링 스팟</p>
+            <ul>
+              <li>단지 내 센트럴파크(약 300m)</li>
+              <li>다양한 테마파크(티하우스, 펫가든)</li>
+              <li>역사와 문화를 즐기는 문화공원</li>
+              <li>광주천 산책로</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row rev">
+          <figure class="pic"><img src="img/library.jpg" alt="도서관형 북라운지(그린램프 라이브러리) (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>04</span></p>
+            <h3><em>EDUCATION</em> LIFE</h3>
+            <p class="lead">걸어서 다양하게 누리는<br>에듀컬쳐 타운</p>
+            <ul>
+              <li>도보권 내 초등학교 예정</li>
+              <li>YBMNET 영어교실(2년 무상)</li>
+              <li>그린램프 라이브러리(관리형 독서실)</li>
+              <li>종로엠스쿨 입점(상업시설, 2년 수강료 할인)</li>
+              <li>영풍문고 입점(상업시설)</li>
+              <li>영풍문고 북큐레이션(북카페 등)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row">
+          <figure class="pic"><img src="img/medical.jpg" alt="헬스케어 라운지에서 비대면 진료를 이용하는 모습 (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>05</span></p>
+            <h3><em>MEDICAL</em> LIFE</h3>
+            <p class="lead">가까운 곳에서 만나는<br>헬스케어 라이프</p>
+            <ul>
+              <li>대학병원 MOU 체결 · 헬스케어 서비스 모델 구축 협력</li>
+              <li>헬스케어 브랜드 솔닥으로 비대면 진료 등 서비스 제공</li>
+              <li>스마트 헬스케어 서비스와 휴식 공간을 갖춘 헬스케어 라운지</li>
+              <li>응급상황 시 이송 지원 및 응급지원 관련 인력 단지 내 상주(5년간)</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="row rev">
+          <figure class="pic"><img src="img/pool.jpg" alt="리조트형 실내 수영장 (연출 이미지)"></figure>
+          <div class="txt">
+            <p class="kick">HIGH-END LIFE <span>06</span></p>
+            <h3><em>RESORT</em> LIFE</h3>
+            <p class="lead">규모부터 스케일까지<br>광주 최대 커뮤니티</p>
+            <ul>
+              <li>스카이 커뮤니티(44층)(라운지, 게스트하우스)</li>
+              <li>피트니스 · GX · 필라테스</li>
+              <li>사우나 · 수영장 · 체육관</li>
+              <li>스크린골프 · 어프로치타석</li>
+              <li>GDR 골프연습장</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="sp-note">
+        ※ 본 사이트에 표시된 마감재, 조경, 단지 시설 등 모든 사항은 인허가, 설계, 법규 등의 변경에 따라 실제 시공 시 내용이 달라질 수 있습니다.<br>
+        ※ 본 사이트에 표시된 서비스 내용 및 혜택, 지원기간, 입점 여부 등은 변경 또는 취소될 수 있으며, 일부 서비스는 유상 제공 품목입니다.<br>
+        ※ 다이닝 서비스는 구체적인 운영계획이 결정되지 않았으며, 현장 운영 상황에 따라 서비스 내용이 일부 변동될 수 있습니다.<br>
+        ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.
+      </div>
+
+      <div class="sp-strip">
+        <p>하이엔드 라이프, 방문해서 직접 확인하세요<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 사업안내 · 개발호재 ─────────── -->
+  <section class="sp-page" id="p-news" data-group="about" data-name="개발호재">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <div class="sp-card">
+          <div class="card-head">
+            <p>쇼핑부터 문화, 휴식 등 다양한 컬처 라이프를 실현하는 복합문화공간</p>
+            <h3>더현대 서울의 약 1.4배 규모, 압도적 스케일의 광주 최초 복합쇼핑몰</h3>
+          </div>
+          <div class="grid2">
+            <div>
+              <figure style="margin:0;position:relative;overflow:hidden">
+                <img src="img/retail_dusk.jpg" alt="저녁의 더현대 광주 조감 (연출 이미지)" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover">
+                <figcaption class="sp-tiny" style="position:absolute;right:8px;bottom:6px;color:rgba(255,255,255,.9);margin:0">조감 연출 이미지</figcaption>
+              </figure>
+              <div class="sp-timeline">
+                <div class="st"><b>챔피언스시티 분양</b><span>2026.09</span></div>
+                <div class="st"><b>더현대 광주 완공</b><span>2029.05 예정</span></div>
+                <div class="st"><b>챔피언스시티 입주</b><span class="soon">2030.11 예정</span></div>
+              </div>
+            </div>
+            <div>
+              <p class="sp-h2" style="font-size:14.5px">더현대 서울의 약 1.4배 규모 · 더현대 광주</p>
+              <table class="sp-table" style="margin-top:10px">
+                <thead><tr><th>구분</th><th class="hl">더현대 광주</th><th>더현대 서울</th><th>광주 신세계</th></tr></thead>
+                <tbody>
+                  <tr><td>대지면적</td><td class="hl">약 9,700평</td><td>약 8,000평</td><td>약 3,750평</td></tr>
+                  <tr><td>연면적</td><td class="hl">약 81,900평</td><td>약 59,000평</td><td>약 17,900평</td></tr>
+                </tbody>
+              </table>
+
+              <p class="sp-h2" style="font-size:14.5px;margin-top:22px">백화점 인접 프리미엄</p>
+              <div class="sp-bars">
+                <div class="bar">
+                  <h5>청주지역시티 두산위브 2차 인근</h5>
+                  <div class="vals">
+                    <div class="col"><i style="height:86%"></i><em>@2,280</em></div>
+                    <div class="up">47.1%</div>
+                    <div class="col s"><i style="height:58%"></i><em>@1,550</em></div>
+                  </div>
+                  <p class="sp-tiny" style="margin-top:6px">백화점 인접 / 미인접 아파트 매매가</p>
+                </div>
+                <div class="bar">
+                  <h5>동탄역 롯데캐슬 인근</h5>
+                  <div class="vals">
+                    <div class="col"><i style="height:92%"></i><em>@5,500</em></div>
+                    <div class="up">32.9%</div>
+                    <div class="col s"><i style="height:69%"></i><em>@4,140</em></div>
+                  </div>
+                  <p class="sp-tiny" style="margin-top:6px">역세권 / 비역세권 아파트 매매가</p>
+                </div>
+              </div>
+              <p class="sp-tiny">※ 실거래가(전용면적 84㎡ 기준) 평균, 단위: 만원. 시장 상황에 따라 달라질 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-dark">
+          <p class="sm">‘26.06.29 호남 반도체 클러스터 대규모 투자계획 발표 이후 후속절차 빠르게 추진 중</p>
+          <h3>본격적인 반도체 양산이 계획된 2030년,<br>챔피언스시티 입주!</h3>
+          <p class="sub">광주 아파트 매매지수 추이</p>
+
+          <div class="sp-chart">
+            <svg viewBox="0 0 1000 320" role="img" aria-label="2010년부터 2031년까지 광주 아파트 매매지수 추이를 나타낸 그래프">
+              <defs>
+                <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b22a19" stop-opacity=".55"/>
+                  <stop offset="1" stop-color="#b22a19" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(255,255,255,.12)" stroke-width="1">
+                <line x1="40" y1="60" x2="980" y2="60"/><line x1="40" y1="120" x2="980" y2="120"/>
+                <line x1="40" y1="180" x2="980" y2="180"/><line x1="40" y1="240" x2="980" y2="240"/>
+              </g>
+              <path d="M40 262 L90 250 L130 236 L170 228 L210 216 L250 208 L290 200 L330 186 L370 176 L410 168 L450 150 L490 120 L520 96 L560 128 L600 140 L640 148 L680 152 L720 150 L760 148 L800 96 L840 76 L880 60"
+                    fill="none" stroke="#e2761f" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M40 262 L90 250 L130 236 L170 228 L210 216 L250 208 L290 200 L330 186 L370 176 L410 168 L450 150 L490 120 L520 96 L560 128 L600 140 L640 148 L680 152 L720 150 L760 148 L800 96 L840 76 L880 60 L880 300 L40 300 Z"
+                    fill="url(#cg)"/>
+              <g fill="#ffffff" font-family="Archivo, sans-serif" font-size="12">
+                <text x="34" y="282" fill="#b9b9b9">106.06</text>
+                <text x="506" y="86" text-anchor="middle">278.76</text>
+                <text x="690" y="140" fill="#cfcfcf">231.35</text>
+              </g>
+              <g fill="rgba(255,255,255,.45)" font-family="Archivo, sans-serif" font-size="10.5">
+                <text x="40" y="318">2010</text><text x="170" y="318">2014</text><text x="330" y="318">2018</text>
+                <text x="470" y="318">2021</text><text x="600" y="318">2024</text><text x="690" y="318">2026</text>
+                <text x="800" y="318">2029</text><text x="870" y="318">2031</text>
+              </g>
+              <g>
+                <line x1="690" y1="150" x2="690" y2="250" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/>
+                <circle cx="690" cy="250" r="16" fill="#3b3b3b" stroke="#fff" stroke-width="1.5"/>
+                <text x="690" y="255" text-anchor="middle" fill="#fff" font-size="11" font-family="'Noto Sans KR', sans-serif">분양</text>
+                <circle cx="870" cy="250" r="16" fill="#b22a19" stroke="#fff" stroke-width="1.5"/>
+                <text x="870" y="255" text-anchor="middle" fill="#fff" font-size="11" font-family="'Noto Sans KR', sans-serif">입주</text>
+              </g>
+              <g>
+                <rect x="600" y="30" width="190" height="44" rx="4" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.5)"/>
+                <text x="695" y="50" text-anchor="middle" fill="#fff" font-size="13" font-family="Archivo, sans-serif" font-weight="700">895조</text>
+                <text x="695" y="66" text-anchor="middle" fill="rgba(255,255,255,.75)" font-size="10.5" font-family="'Noto Sans KR', sans-serif">메가프로젝트 발표</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="sp-news">
+            <div class="n"><b>연합뉴스</b><span>2026.08.05</span><p>호남 반도체 클러스터 로드맵 윤곽… 내년 7월 착공</p></div>
+            <div class="n"><b>내일신문</b><span>2026.08.11</span><p>김경만 광주, 호남 반도체 2029년 1차 완공 목표</p></div>
+            <div class="n"><b>한국경제</b><span>2026.08.11</span><p>광주 군공항 이전·반도체 산단 병행 추진… 2029년 완공</p></div>
+          </div>
+          <p class="sp-tiny" style="color:rgba(255,255,255,.42)">※ 본 홍보물은 제작 과정상의 오류나 편집상의 오해가 있을 수 있으므로, 최종 확인은 분양 사무실이나 견본주택을 통해 직접 확인해 주시기 바랍니다.</p>
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트에 사용된 이미지와 자료의 저작권은 당사에 있으며, 사전 동의 없는 무단 재사용, 배포 및 편집 가공을 금합니다.<br>
+          ※ 개발 계획과 관련된 사항은 예정된 계획으로 관계기관의 사정에 따라 변경·취소될 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>개발호재가 집값의 미래를 바꿉니다<span>지금 방문예약하고 분양 조건을 확인하세요 · 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 마스터 플랜 · 복합용도개발(MXD) ─────────── -->
+  <section class="sp-page" id="p-mxd" data-group="master" data-name="복합용도개발(MXD)">
+    <div class="sp-split" style="min-height:calc(100vh - var(--hd) - 76px)">
+      <div class="txt">
+        <p class="kick">15-MINUTE CITY</p>
+        <h2>광주 최초<br>복합용도개발(MXD)</h2>
+        <p><b>집을 넘어 도시를 만드는 것입니다.</b><br>
+          더현대 광주부터 복합쇼핑몰, 대규모 문화공원, 학교, 업무시설, 특급호텔, 챔피언스필드까지.</p>
+        <p>생활에 필요한 다양한 기능을 모아<br>하나의 거대한 생활권을 15분 생활권으로 완성합니다.</p>
+        <p>멀리 가지 않아도 일상에 필요한 많은 것을 가까이서 누리는 삶.<br>
+          이것이 바로 복합용도개발이 만드는 <b>새로운 도시 생활</b>입니다.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <a class="sp-cta js-open-reserve" href="#reserve">방문예약
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sp-cta ghost" href="#/about/environment">사업지 안내 보기</a>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="img/aerial_golden.jpg" alt="챔피언스시티 복합용도개발 부지 조감도 (연출 이미지)">
+        <span class="pin" style="left:26%;top:22%">챔피언스필드</span>
+        <span class="pin" style="left:47%;top:40%">복합용도개발 1</span>
+        <span class="pin" style="left:66%;top:38%">공동주택 3,216세대(1차)</span>
+        <span class="pin" style="left:30%;top:58%">공동주택 1,099세대(예정)</span>
+        <span class="pin" style="left:60%;top:58%">챔피언스몰</span>
+        <span class="pin" style="left:60%;top:80%">더현대 광주 2029년 개장 예정 (현재 공사중)</span>
+        <span class="pin" style="left:82%;top:62%">문화공원 1</span>
+        <span class="pin" style="left:24%;top:84%">광주천</span>
+      </div>
+    </div>
+
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">도보 15분 안에 일상의 모든 것이 연결되는 도시</span>8개의 랜드마크가 만드는 하나의 생활권</h2>
+        <div class="sp-num-grid">
+          <div class="it"><p class="no">01</p><h4>더현대 광주</h4><em>THE HYUNDAI</em>
+            <p>트렌드가 모이는 가장 힙한 백화점, 더현대 서울 약 1.4배 규모</p></div>
+          <div class="it"><p class="no">02</p><h4>챔피언스필드</h4><em>CHAMPIONS FIELD</em>
+            <p>KIA 타이거즈의 홈구장, 도보로 즐기는 챔피언스필드</p></div>
+          <div class="it"><p class="no">03</p><h4>특급호텔</h4><em>DELUXE HOTEL</em>
+            <p>압도적인 규모와 시설을 갖춘 급이 다른 품격의 호텔</p></div>
+          <div class="it"><p class="no">04</p><h4>문화공원</h4><em>CULTURE PARK</em>
+            <p>산책하면서 역사를 배우고 문화를 즐기는 약 10,000평 공원</p></div>
+          <div class="it"><p class="no">05</p><h4>학교</h4><em>SCHOOL</em>
+            <p>산책길 같은 등하굣길, 부모 걱정 덜어주는 안심 통학로</p></div>
+          <div class="it"><p class="no">06</p><h4>챔피언스몰</h4><em>CHAMPIONS MALL</em>
+            <p>메디컬센터부터 학원·식당까지 생활의 중심이 되는 상업시설</p></div>
+          <div class="it"><p class="no">07</p><h4>커뮤니티</h4><em>COMMUNITY</em>
+            <p>실내수영장, 실내체육관, 북카페, 스카이라운지, 조식공간</p></div>
+          <div class="it"><p class="no">08</p><h4>어반코어</h4><em>URBAN CORE</em>
+            <p>모든 인프라가 도보로 연결되어 일상을 편리하게 누리는 순환 동선</p></div>
+        </div>
+        <div class="sp-note">
+          ※ 사업지 외의 기타 획지와 연결된 입체보행교 등은 계획안이 변경되거나, 설치되지 않을 수 있습니다.<br>
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>15분 생활권, 직접 걸어서 확인하세요<span>현장 방문 상담 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 마스터 플랜 · 더현대 광주 ─────────── -->
+  <section class="sp-page" id="p-thehyundai" data-group="master" data-name="더현대 광주">
+    <div class="sp-split" style="min-height:calc(100vh - var(--hd) - 76px)">
+      <div class="txt">
+        <p class="kick">THE HYUNDAI GWANGJU</p>
+        <h2>더현대 서울의 약 1.4배 규모,<br>압도적 스케일의<br>광주 최초 복합쇼핑몰</h2>
+        <p><b>더현대 광주</b><br>쇼핑부터 문화, 휴식 등 다양한 컬처 라이프를 실현하는 복합문화공간</p>
+        <p style="font-family:'Archivo',sans-serif;letter-spacing:.08em;font-size:12.5px;color:#8b8b8b">Shopping&nbsp; | &nbsp;Luxury&nbsp; | &nbsp;Wellness&nbsp; | &nbsp;Gourmet</p>
+        <p>더현대 광주 <b>2029년 개장 예정</b> (현재 공사중)<br>
+          세계적인 건축거장 <b>헤르조그 &amp; 드뫼롱</b><br>
+          2001년 프리츠커 건축상 수상</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <a class="sp-cta js-open-reserve" href="#reserve">방문예약
+            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="sp-cta ghost" href="#/about/news">개발호재 보기</a>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="img/retail_dusk.jpg" alt="저녁에 불을 밝힌 더현대 광주 조감 (연출 이미지)">
+      </div>
+    </div>
+
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">쇼핑을 넘어 도시의 문화 중심으로</span>더현대 광주가 바꾸는 일상의 크기</h2>
+        <div class="sp-g4">
+          <div><h4>압도적 규모</h4><p>대지면적 약 9,700평, 연면적 약 81,900평. 더현대 서울의 약 1.4배 규모입니다.</p></div>
+          <div><h4>랜드마크 디자인</h4><p>프리츠커 건축상 수상 건축가 헤르조그 &amp; 드뫼롱이 설계한 광주 최초의 복합쇼핑몰입니다.</p></div>
+          <div><h4>걸어서 닿는 거리</h4><p>단지에서 도보로 이어지는 상업·문화 인프라로 쇼핑과 여가가 일상이 됩니다.</p></div>
+          <div><h4>백화점 인접 프리미엄</h4><p>백화점 인접 지역은 미인접 지역 대비 높은 시세를 형성하고 있습니다.</p></div>
+        </div>
+        <div class="sp-imgs c2 wide">
+          <figure><img src="img/sky_garden.jpg" alt="상업시설과 연계된 옥상 정원 (연출 이미지)"><figcaption>상업시설 연계 공간</figcaption></figure>
+          <figure><img src="img/plaza.jpg" alt="단지와 연결된 상업·문화 광장 (연출 이미지)"><figcaption>단지 연계 광장</figcaption></figure>
+        </div>
+        <div class="sp-note">
+          ※ THE HYUNDAI GWANGJU DESIGNED BY HERZOG &amp; DE MEURON · 본 이미지는 소비자의 이해를 돕기 위한 연출 이미지입니다.<br>
+          ※ 개발 계획은 사업 추진 및 관계기관의 사정에 따라 변경될 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>더현대 광주가 들어오는 단지, 지금 상담하세요<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 평면안내 · 84㎡ ─────────── -->
+  <section class="sp-page" id="p-84" data-group="plan" data-name="84㎡">
+    <div class="sp-in">
+      <div class="sp-sec" id="plan-84" data-plan='[{"type": "84A", "hh": "313세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9730", "주거공용면적": "28.1564", "공급면적": "113.1294", "기타공용면적": "56.0731", "계약면적": "169.2025"}, "img": "img/plan84.jpg"}, {"type": "84B", "hh": "313세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9479", "주거공용면적": "28.8725", "공급면적": "113.8204", "기타공용면적": "56.0565", "계약면적": "169.8769"}, "img": "img/plan84.jpg"}, {"type": "84C", "hh": "536세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9819", "주거공용면적": "28.5122", "공급면적": "113.4941", "기타공용면적": "56.0790", "계약면적": "169.5731"}, "img": "img/plan84.jpg"}, {"type": "84D", "hh": "530세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9769", "주거공용면적": "27.4510", "공급면적": "112.4279", "기타공용면적": "56.0757", "계약면적": "168.5036"}, "img": "img/plan84.jpg"}, {"type": "84E", "hh": "306세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9809", "주거공용면적": "28.6558", "공급면적": "113.6367", "기타공용면적": "56.0784", "계약면적": "169.7151"}, "img": "img/plan84.jpg"}, {"type": "84F", "hh": "536세대", "phrase": "생활의 본질을 담는 실용적이고 생기있는 공간", "areas": {"전용면적": "84.9849", "주거공용면적": "29.4796", "공급면적": "114.4645", "기타공용면적": "56.0809", "계약면적": "170.5454"}, "img": "img/plan84.jpg"}]'>
+        <div class="sp-types" role="tablist" aria-label="84㎡ 세부 타입 선택"><button type="button" class="on" aria-selected="true">84A</button><button type="button" aria-selected="false">84B</button><button type="button" aria-selected="false">84C</button><button type="button" aria-selected="false">84D</button><button type="button" aria-selected="false">84E</button><button type="button" aria-selected="false">84F</button></div>
+
+        <div class="un-head">
+          <div class="big"><strong data-f="type">84A</strong>
+            <span>총 3,216세대 중 <b data-f="hh">313세대</b></span></div>
+          <div class="acts">
+            <a class="js-open-reserve" href="#reserve" data-unit="84A" data-tab="0">이 타입 방문예약
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="tel:1800-6589" style="background:#222">전화 상담 1800-6589</a>
+          </div>
+        </div>
+
+        <div class="sp-areas">
+          <div>전용면적<b data-a="전용면적">84.9730<em>㎡</em></b></div><div>주거공용면적<b data-a="주거공용면적">28.1564<em>㎡</em></b></div><div>공급면적<b data-a="공급면적">113.1294<em>㎡</em></b></div><div>기타공용면적<b data-a="기타공용면적">56.0731<em>㎡</em></b></div><div>계약면적<b data-a="계약면적">169.2025<em>㎡</em></b></div>
+        </div>
+
+        <div style="margin-top:clamp(18px,2.4vw,30px)">
+          <h2 class="sp-h2" style="font-size:clamp(18px,1.7vw,24px)">UNIT</h2>
+          <p class="sp-desc" data-f="desc" style="margin-top:6px">생활의 본질을 담는 실용적이고 생기있는 공간</p>
+        </div>
+
+        <div class="sp-planbox">
+          <span class="tag">확장 기본형</span>
+          <img src="img/plan84.jpg" alt="84A 타입 평면도 (연출 이미지)">
+        </div>
+
+        <div class="sp-keymap">
+          <p class="cap">| KEYMAP |</p>
+          <img src="img/siteplan.svg" alt="타입별 동 배치를 나타낸 단지배치도" style="display:block;width:100%;max-width:720px;margin:0 auto">
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트 등에 기재된 침실의 명칭은 설계변경 예정사항을 반영한 것입니다.<br>
+          ※ 상기 평면도는 소비자의 개략적인 이해를 돕기 위한 연출 이미지로 실제와는 다를 수 있습니다.<br>
+          ※ 타입별 제공품목이 상이할 수 있으니 사전 확인하시기 바랍니다.<br>
+          ※ 상기 표시 면적은 소비자의 이해를 돕기 위한 것으로 최종 실시설계 및 인허가, 소수자리 절사 등에 따라 다소 차이가 있을 수 있습니다.<br>
+          ※ 상기 이미지는 발코니 확장(유상옵션)이 반영된 평면도이며, 상세 내용은 견본주택에 방문하셔서 확인하시기 바랍니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>84㎡ 타입, 원하는 동·호로 상담 받으세요<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve" data-unit="84A">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────── 평면안내 · 103㎡ ─────────── -->
+  <section class="sp-page" id="p-103" data-group="plan" data-name="103㎡">
+    <div class="sp-in">
+      <div class="sp-sec" id="plan-103" data-plan='[{"type": "103A1", "hh": "77세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.0590", "주거공용면적": "36.1646", "공급면적": "139.2236", "기타공용면적": "68.0079", "계약면적": "207.2315"}, "img": "img/plan103.jpg"}, {"type": "103A2", "hh": "73세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.4096", "주거공용면적": "35.4513", "공급면적": "138.8609", "기타공용면적": "68.2393", "계약면적": "207.1002"}, "img": "img/plan103.jpg"}, {"type": "103A3", "hh": "73세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.7610", "주거공용면적": "35.1443", "공급면적": "138.9053", "기타공용면적": "68.4712", "계약면적": "207.3765"}, "img": "img/plan103.jpg"}, {"type": "103B1", "hh": "77세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.2718", "주거공용면적": "35.5277", "공급면적": "138.7995", "기타공용면적": "68.1484", "계약면적": "206.9479"}, "img": "img/plan103.jpg"}, {"type": "103B2", "hh": "75세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.4450", "주거공용면적": "35.1509", "공급면적": "138.5959", "기타공용면적": "68.2627", "계약면적": "206.8586"}, "img": "img/plan103.jpg"}, {"type": "103B3", "hh": "78세대", "phrase": "은은하고 부드러운 결로 드러나는 절제된 아름다움", "areas": {"전용면적": "103.6658", "주거공용면적": "34.4298", "공급면적": "138.0956", "기타공용면적": "68.4083", "계약면적": "206.5039"}, "img": "img/plan103.jpg"}]'>
+        <div class="sp-types" role="tablist" aria-label="103㎡ 세부 타입 선택"><button type="button" class="on" aria-selected="true">103A1</button><button type="button" aria-selected="false">103A2</button><button type="button" aria-selected="false">103A3</button><button type="button" aria-selected="false">103B1</button><button type="button" aria-selected="false">103B2</button><button type="button" aria-selected="false">103B3</button></div>
+
+        <div class="un-head">
+          <div class="big"><strong data-f="type">103A1</strong>
+            <span>총 3,216세대 중 <b data-f="hh">77세대</b></span></div>
+          <div class="acts">
+            <a class="js-open-reserve" href="#reserve" data-unit="103A1" data-tab="0">이 타입 방문예약
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="tel:1800-6589" style="background:#222">전화 상담 1800-6589</a>
+          </div>
+        </div>
+
+        <div class="sp-areas">
+          <div>전용면적<b data-a="전용면적">103.0590<em>㎡</em></b></div><div>주거공용면적<b data-a="주거공용면적">36.1646<em>㎡</em></b></div><div>공급면적<b data-a="공급면적">139.2236<em>㎡</em></b></div><div>기타공용면적<b data-a="기타공용면적">68.0079<em>㎡</em></b></div><div>계약면적<b data-a="계약면적">207.2315<em>㎡</em></b></div>
+        </div>
+
+        <div style="margin-top:clamp(18px,2.4vw,30px)">
+          <h2 class="sp-h2" style="font-size:clamp(18px,1.7vw,24px)">UNIT</h2>
+          <p class="sp-desc" data-f="desc" style="margin-top:6px">은은하고 부드러운 결로 드러나는 절제된 아름다움</p>
+        </div>
+
+        <div class="sp-planbox">
+          <span class="tag">확장 기본형</span>
+          <img src="img/plan103.jpg" alt="103A1 타입 평면도 (연출 이미지)">
+        </div>
+
+        <div class="sp-keymap">
+          <p class="cap">| KEYMAP |</p>
+          <img src="img/siteplan.svg" alt="타입별 동 배치를 나타낸 단지배치도" style="display:block;width:100%;max-width:720px;margin:0 auto">
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트 등에 기재된 침실의 명칭은 설계변경 예정사항을 반영한 것입니다.<br>
+          ※ 상기 평면도는 소비자의 개략적인 이해를 돕기 위한 연출 이미지로 실제와는 다를 수 있습니다.<br>
+          ※ 타입별 제공품목이 상이할 수 있으니 사전 확인하시기 바랍니다.<br>
+          ※ 상기 표시 면적은 소비자의 이해를 돕기 위한 것으로 최종 실시설계 및 인허가, 소수자리 절사 등에 따라 다소 차이가 있을 수 있습니다.<br>
+          ※ 상기 이미지는 발코니 확장(유상옵션)이 반영된 평면도이며, 상세 내용은 견본주택에 방문하셔서 확인하시기 바랍니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>103㎡ 타입, 원하는 동·호로 상담 받으세요<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve" data-unit="103A1">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────── 평면안내 · 112㎡ ─────────── -->
+  <section class="sp-page" id="p-112" data-group="plan" data-name="112㎡">
+    <div class="sp-in">
+      <div class="sp-sec" id="plan-112" data-plan='[{"type": "112A1", "hh": "46세대", "phrase": "섬세한 균형미에 깃든 차분하고 깊이 있는 품위", "areas": {"전용면적": "112.3407", "주거공용면적": "38.1031", "공급면적": "150.4438", "기타공용면적": "74.1329", "계약면적": "224.5767"}, "img": "img/plan112.jpg"}, {"type": "112A2", "hh": "43세대", "phrase": "섬세한 균형미에 깃든 차분하고 깊이 있는 품위", "areas": {"전용면적": "112.8688", "주거공용면적": "36.6725", "공급면적": "149.5413", "기타공용면적": "74.4813", "계약면적": "224.0226"}, "img": "img/plan112.jpg"}, {"type": "112A3", "hh": "42세대", "phrase": "섬세한 균형미에 깃든 차분하고 깊이 있는 품위", "areas": {"전용면적": "112.0837", "주거공용면적": "38.0442", "공급면적": "150.1279", "기타공용면적": "73.9633", "계약면적": "224.0912"}, "img": "img/plan112.jpg"}]'>
+        <div class="sp-types" role="tablist" aria-label="112㎡ 세부 타입 선택"><button type="button" class="on" aria-selected="true">112A1</button><button type="button" aria-selected="false">112A2</button><button type="button" aria-selected="false">112A3</button></div>
+
+        <div class="un-head">
+          <div class="big"><strong data-f="type">112A1</strong>
+            <span>총 3,216세대 중 <b data-f="hh">46세대</b></span></div>
+          <div class="acts">
+            <a class="js-open-reserve" href="#reserve" data-unit="112A1" data-tab="0">이 타입 방문예약
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="tel:1800-6589" style="background:#222">전화 상담 1800-6589</a>
+          </div>
+        </div>
+
+        <div class="sp-areas">
+          <div>전용면적<b data-a="전용면적">112.3407<em>㎡</em></b></div><div>주거공용면적<b data-a="주거공용면적">38.1031<em>㎡</em></b></div><div>공급면적<b data-a="공급면적">150.4438<em>㎡</em></b></div><div>기타공용면적<b data-a="기타공용면적">74.1329<em>㎡</em></b></div><div>계약면적<b data-a="계약면적">224.5767<em>㎡</em></b></div>
+        </div>
+
+        <div style="margin-top:clamp(18px,2.4vw,30px)">
+          <h2 class="sp-h2" style="font-size:clamp(18px,1.7vw,24px)">UNIT</h2>
+          <p class="sp-desc" data-f="desc" style="margin-top:6px">섬세한 균형미에 깃든 차분하고 깊이 있는 품위</p>
+        </div>
+
+        <div class="sp-planbox">
+          <span class="tag">확장 기본형</span>
+          <img src="img/plan112.jpg" alt="112A1 타입 평면도 (연출 이미지)">
+        </div>
+
+        <div class="sp-keymap">
+          <p class="cap">| KEYMAP |</p>
+          <img src="img/siteplan.svg" alt="타입별 동 배치를 나타낸 단지배치도" style="display:block;width:100%;max-width:720px;margin:0 auto">
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트 등에 기재된 침실의 명칭은 설계변경 예정사항을 반영한 것입니다.<br>
+          ※ 상기 평면도는 소비자의 개략적인 이해를 돕기 위한 연출 이미지로 실제와는 다를 수 있습니다.<br>
+          ※ 타입별 제공품목이 상이할 수 있으니 사전 확인하시기 바랍니다.<br>
+          ※ 상기 표시 면적은 소비자의 이해를 돕기 위한 것으로 최종 실시설계 및 인허가, 소수자리 절사 등에 따라 다소 차이가 있을 수 있습니다.<br>
+          ※ 상기 이미지는 발코니 확장(유상옵션)이 반영된 평면도이며, 상세 내용은 견본주택에 방문하셔서 확인하시기 바랍니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>112㎡ 타입, 원하는 동·호로 상담 받으세요<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve" data-unit="112A1">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────── 평면안내 · 128㎡ ─────────── -->
+  <section class="sp-page" id="p-128" data-group="plan" data-name="128㎡">
+    <div class="sp-in">
+      <div class="sp-sec" id="plan-128" data-plan='[{"type": "128A1", "hh": "31세대", "phrase": "선과 결이 축적되어 완성되는 강렬한 존재감", "areas": {"전용면적": "128.5318", "주거공용면적": "43.1360", "공급면적": "171.6678", "기타공용면적": "84.8172", "계약면적": "256.4850"}, "img": "img/plan128.jpg"}, {"type": "128A2", "hh": "30세대", "phrase": "선과 결이 축적되어 완성되는 강렬한 존재감", "areas": {"전용면적": "128.4919", "주거공용면적": "41.6489", "공급면적": "170.1408", "기타공용면적": "84.7909", "계약면적": "254.9317"}, "img": "img/plan128.jpg"}, {"type": "128A3", "hh": "31세대", "phrase": "선과 결이 축적되어 완성되는 강렬한 존재감", "areas": {"전용면적": "128.3868", "주거공용면적": "43.0046", "공급면적": "171.3914", "기타공용면적": "84.7216", "계약면적": "256.1130"}, "img": "img/plan128.jpg"}]'>
+        <div class="sp-types" role="tablist" aria-label="128㎡ 세부 타입 선택"><button type="button" class="on" aria-selected="true">128A1</button><button type="button" aria-selected="false">128A2</button><button type="button" aria-selected="false">128A3</button></div>
+
+        <div class="un-head">
+          <div class="big"><strong data-f="type">128A1</strong>
+            <span>총 3,216세대 중 <b data-f="hh">31세대</b></span></div>
+          <div class="acts">
+            <a class="js-open-reserve" href="#reserve" data-unit="128A1" data-tab="0">이 타입 방문예약
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="tel:1800-6589" style="background:#222">전화 상담 1800-6589</a>
+          </div>
+        </div>
+
+        <div class="sp-areas">
+          <div>전용면적<b data-a="전용면적">128.5318<em>㎡</em></b></div><div>주거공용면적<b data-a="주거공용면적">43.1360<em>㎡</em></b></div><div>공급면적<b data-a="공급면적">171.6678<em>㎡</em></b></div><div>기타공용면적<b data-a="기타공용면적">84.8172<em>㎡</em></b></div><div>계약면적<b data-a="계약면적">256.4850<em>㎡</em></b></div>
+        </div>
+
+        <div style="margin-top:clamp(18px,2.4vw,30px)">
+          <h2 class="sp-h2" style="font-size:clamp(18px,1.7vw,24px)">UNIT</h2>
+          <p class="sp-desc" data-f="desc" style="margin-top:6px">선과 결이 축적되어 완성되는 강렬한 존재감</p>
+        </div>
+
+        <div class="sp-planbox">
+          <span class="tag">확장 기본형</span>
+          <img src="img/plan128.jpg" alt="128A1 타입 평면도 (연출 이미지)">
+        </div>
+
+        <div class="sp-keymap">
+          <p class="cap">| KEYMAP |</p>
+          <img src="img/siteplan.svg" alt="타입별 동 배치를 나타낸 단지배치도" style="display:block;width:100%;max-width:720px;margin:0 auto">
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트 등에 기재된 침실의 명칭은 설계변경 예정사항을 반영한 것입니다.<br>
+          ※ 상기 평면도는 소비자의 개략적인 이해를 돕기 위한 연출 이미지로 실제와는 다를 수 있습니다.<br>
+          ※ 타입별 제공품목이 상이할 수 있으니 사전 확인하시기 바랍니다.<br>
+          ※ 상기 표시 면적은 소비자의 이해를 돕기 위한 것으로 최종 실시설계 및 인허가, 소수자리 절사 등에 따라 다소 차이가 있을 수 있습니다.<br>
+          ※ 상기 이미지는 발코니 확장(유상옵션)이 반영된 평면도이며, 상세 내용은 견본주택에 방문하셔서 확인하시기 바랍니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>128㎡ 타입, 원하는 동·호로 상담 받으세요<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve" data-unit="128A1">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ─────────── 평면안내 · PENTHOUSE ─────────── -->
+  <section class="sp-page" id="p-pent" data-group="plan" data-name="PENTHOUSE">
+    <div class="sp-in">
+      <div class="sp-sec" id="plan-pent" data-plan='[{"type": "200B", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "200.4768", "주거공용면적": "72.2006", "공급면적": "272.6774", "기타공용면적": "132.2933", "계약면적": "404.9707"}, "img": "img/planpent.jpg"}, {"type": "207F", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "207.9807", "주거공용면적": "72.4660", "공급면적": "280.4467", "기타공용면적": "137.2828", "계약면적": "417.7295"}, "img": "img/planpent.jpg"}, {"type": "209C", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "209.5090", "주거공용면적": "71.5078", "공급면적": "281.0168", "기타공용면적": "138.2536", "계약면적": "419.2704"}, "img": "img/planpent.jpg"}, {"type": "211E", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "211.8099", "주거공용면적": "75.0505", "공급면적": "286.8604", "기타공용면적": "139.7719", "계약면적": "426.6323"}, "img": "img/planpent.jpg"}, {"type": "214A", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "214.6183", "주거공용면적": "75.4573", "공급면적": "290.0756", "기타공용면적": "141.6252", "계약면적": "431.7008"}, "img": "img/planpent.jpg"}, {"type": "214D", "hh": "1세대", "phrase": "품격 높은 공간이 선사하는 우아한 일상", "areas": {"전용면적": "214.8717", "주거공용면적": "76.4419", "공급면적": "291.3136", "기타공용면적": "141.7924", "계약면적": "433.1060"}, "img": "img/planpent.jpg"}]'>
+        <div class="sp-types" role="tablist" aria-label="PENTHOUSE 세부 타입 선택"><button type="button" class="on" aria-selected="true">200B</button><button type="button" aria-selected="false">207F</button><button type="button" aria-selected="false">209C</button><button type="button" aria-selected="false">211E</button><button type="button" aria-selected="false">214A</button><button type="button" aria-selected="false">214D</button></div>
+
+        <div class="un-head">
+          <div class="big"><strong data-f="type">200B</strong>
+            <span>총 3,216세대 중 <b data-f="hh">1세대</b></span></div>
+          <div class="acts">
+            <a class="js-open-reserve" href="#reserve" data-unit="200B" data-tab="0">이 타입 방문예약
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="tel:1800-6589" style="background:#222">전화 상담 1800-6589</a>
+          </div>
+        </div>
+
+        <div class="sp-areas">
+          <div>전용면적<b data-a="전용면적">200.4768<em>㎡</em></b></div><div>주거공용면적<b data-a="주거공용면적">72.2006<em>㎡</em></b></div><div>공급면적<b data-a="공급면적">272.6774<em>㎡</em></b></div><div>기타공용면적<b data-a="기타공용면적">132.2933<em>㎡</em></b></div><div>계약면적<b data-a="계약면적">404.9707<em>㎡</em></b></div>
+        </div>
+
+        <div style="margin-top:clamp(18px,2.4vw,30px)">
+          <h2 class="sp-h2" style="font-size:clamp(18px,1.7vw,24px)">UNIT</h2>
+          <p class="sp-desc" data-f="desc" style="margin-top:6px">품격 높은 공간이 선사하는 우아한 일상</p>
+        </div>
+
+        <div class="sp-planbox">
+          <span class="tag">확장 기본형</span>
+          <img src="img/planpent.jpg" alt="200B 타입 평면도 (연출 이미지)">
+        </div>
+
+        <div class="sp-keymap">
+          <p class="cap">| KEYMAP |</p>
+          <img src="img/siteplan.svg" alt="타입별 동 배치를 나타낸 단지배치도" style="display:block;width:100%;max-width:720px;margin:0 auto">
+        </div>
+
+        <div class="sp-note">
+          ※ 본 사이트 등에 기재된 침실의 명칭은 설계변경 예정사항을 반영한 것입니다.<br>
+          ※ 상기 평면도는 소비자의 개략적인 이해를 돕기 위한 연출 이미지로 실제와는 다를 수 있습니다.<br>
+          ※ 타입별 제공품목이 상이할 수 있으니 사전 확인하시기 바랍니다.<br>
+          ※ 상기 표시 면적은 소비자의 이해를 돕기 위한 것으로 최종 실시설계 및 인허가, 소수자리 절사 등에 따라 다소 차이가 있을 수 있습니다.<br>
+          ※ 상기 이미지는 발코니 확장(유상옵션)이 반영된 평면도이며, 상세 내용은 견본주택에 방문하셔서 확인하시기 바랍니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>PENTHOUSE 타입, 원하는 동·호로 상담 받으세요<span>선착순 동·호 지정 계약중 · 계약금 500만원 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve" data-unit="200B">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 단지안내 · 단지설계 ─────────── -->
+  <section class="sp-page" id="p-design" data-group="complex" data-name="단지설계">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">광주의 거대한 자부심을 설계하는 <em>LANDMARK PLAN</em></h2>
+        <p class="sp-lead">3,216세대 대단지 스케일에 대규모 조경 공간과 평면 특화 등 수준 높은 설계와 디자인으로 랜드마크를 완성합니다.</p>
+        <div class="sp-imgs c2 wide">
+          <figure><img src="img/aerial_golden.jpg" alt="골든아워에 내려다본 단지 조감도 (연출 이미지)"><figcaption>Landscape</figcaption></figure>
+          <figure><img src="img/park_aerial.jpg" alt="중앙공원과 어우러진 단지 조감 (연출 이미지)"><figcaption>Landscape</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">광주 어디서 바라봐도</span>하늘 높이 빛나는 랜드마크</h2>
+        <div class="sp-g4">
+          <div><h4>광주 최고층 49층 스카이라인</h4><p>도시 어디서나 시선을 사로잡는 압도적인 높이와 존재감으로 광주의 새로운 스카이라인을 완성합니다.</p></div>
+          <div><h4>랜드마크 입면 디자인</h4><p>정면, 측면, 후면 어느 방향에서 바라봐도 완성도 높은 디자인으로 360도 파노라마 경관을 형성합니다.</p></div>
+          <div><h4>야간 경관 디자인</h4><p>라이팅박스, 라인조명, 프레임조명 등 다양한 조명으로 도시를 대표하는 상징적인 야경을 선사합니다.</p></div>
+          <div><h4>웰컴 게이트(배치특화 &amp; 브랜드)</h4><p>메인문주에서부터 보행문주를 거쳐 동출입구까지 연결되는 디자인으로 귀가의 품격을 완성합니다.</p></div>
+        </div>
+        <div class="sp-imgs c3">
+          <figure><img src="img/garden.jpg" alt="단지 중앙 센트럴파크 (연출 이미지)"><figcaption>Central Park</figcaption></figure>
+          <figure><img src="img/sky_garden.jpg" alt="상업시설과 연계된 옥상 하늘정원 (연출 이미지)"><figcaption>Sky Garden</figcaption></figure>
+          <figure><img src="img/plaza.jpg" alt="그린프라자 공개공지 (연출 이미지)"><figcaption>Green Plaza</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">광활한 자연을 담은</span>거대한 커뮤니티 숲 단지</h2>
+        <div class="sp-g4">
+          <div><h4>약 32,000㎡ 규모의 조경</h4><p>센트럴파크, 포켓가든, 공개공지 등 다양한 조경 공간을 갖추고 있습니다.</p></div>
+          <div><h4>하늘정원</h4><p>상업시설과 연계된 옥상 조경 공간으로 일상 속에서 자연을 즐깁니다.</p></div>
+          <div><h4>약 300m 길이의 센트럴파크</h4><p>단지 중앙에 길게 뻗은 자연 공간으로, 쾌적한 산책길을 선사합니다.</p></div>
+          <div><h4>그린프라자(공개공지)</h4><p>문화공원과 연계되어 휴식 및 다양한 문화를 접할 수 있는 공간입니다.</p></div>
+        </div>
+        <div class="sp-imgs c3">
+          <figure><img src="img/garden.jpg" alt="단지 중앙 정원과 산책로 (연출 이미지)"></figure>
+          <figure><img src="img/park_aerial.jpg" alt="공원을 품은 단지 전경 (연출 이미지)"></figure>
+          <figure><img src="img/sky_garden.jpg" alt="상업시설과 연계된 옥상 하늘정원 (연출 이미지)"></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">조망과 개방감을</span>극대화한 공간 특화</h2>
+        <div class="sp-g4">
+          <div><h4>실사용 면적을 넓힌 3면 발코니(일부 제외)</h4><p>3면 발코니로 넓은 실사용 면적을 확보하여 탁 트인 개방감을 선사합니다.</p></div>
+          <div><h4>조망형 창호</h4><p>유리 난간과 조망형 창호를 적용하여 시야 가림을 최소화한 조망을 제공합니다.</p></div>
+          <div><h4>전 세대 파노라마 뷰</h4><p>전 세대 파노라마 뷰를 설계하여 막힘없는 전망을 선사합니다.</p></div>
+          <div><h4>교차 테라스(일부 제외)</h4><p>오픈형 테라스부터 포켓 테라스까지, 집에서도 탁 트인 개방감을 선사합니다.</p></div>
+        </div>
+        <div class="sp-imgs c3 wide">
+          <figure><img src="img/living.jpg" alt="도심과 산을 바라보는 거실 (연출 이미지)"><figcaption>거실</figcaption></figure>
+          <figure><img src="img/dining.jpg" alt="아일랜드 주방과 다이닝 (연출 이미지)"><figcaption>다이닝</figcaption></figure>
+          <figure><img src="img/sky_lounge.jpg" alt="파노라마 뷰가 열린 스카이 라운지 (연출 이미지)"><figcaption>스카이 라운지</figcaption></figure>
+        </div>
+        <div class="sp-note">
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.<br>
+          ※ 본 사이트에 표시된 마감재, 조경, 단지 시설 등 모든 사항은 인허가, 설계, 법규 등의 변경에 따라 실제 시공 시 내용이 달라질 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>설계부터 다른 단지, 현장에서 확인하세요<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 단지안내 · 단지배치도 ─────────── -->
+  <section class="sp-page" id="p-chart" data-group="complex" data-name="단지배치도">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">광활한 자연을 담은 거대한 커뮤니티 숲 단지</h2>
+        <p class="sp-lead">12개동 3,216세대가 자연을 중심으로 배치되어 있습니다. 동 배치와 세대수를 한눈에 확인하세요.</p>
+
+        <figure style="margin:clamp(16px,2.4vw,26px) 0 0;border:1px solid #ecebe6;background:#f8f7f3">
+          <img src="img/siteplan.svg" alt="챔피언스시티 1차 단지배치도 (동·시설 표시)" style="display:block;width:100%;height:auto">
+        </figure>
+
+        <div class="sp-imgs c4" style="margin-top:12px">
+          <figure><img src="img/garden.jpg" alt="센트럴파크 (연출 이미지)"><figcaption>센트럴파크</figcaption></figure>
+          <figure><img src="img/park_aerial.jpg" alt="티하우스 (연출 이미지)"><figcaption>티하우스</figcaption></figure>
+          <figure><img src="img/sky_garden.jpg" alt="하늘정원 (연출 이미지)"><figcaption>하늘정원</figcaption></figure>
+          <figure><img src="img/plaza.jpg" alt="그린프라자 (연출 이미지)"><figcaption>그린프라자</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">타입별 세대수</span>총 3,216세대(1차)</h2>
+        <div style="overflow-x:auto;margin-top:16px">
+          <table class="sp-table" style="min-width:820px;table-layout:fixed">
+            <colgroup><col style="width:88px"><col><col><col><col><col><col><col style="width:96px"></colgroup>
+            <tbody>
+              <tr><th>84㎡</th><td>84A</td><td>84B</td><td>84C</td><td>84D</td><td>84E</td><td>84F</td>
+                <td rowspan="2" style="background:#6f6a60;color:#fff;font-weight:700">2,534<sup style="font-size:10px">세대</sup></td></tr>
+              <tr><th>세대수</th><td>313</td><td>313</td><td>536</td><td>530</td><td>306</td><td>536</td></tr>
+              <tr><th>103㎡</th><td>103A1</td><td>103A2</td><td>103A3</td><td>103B1</td><td>103B2</td><td>103B3</td>
+                <td rowspan="2" style="background:#6f6a60;color:#fff;font-weight:700">453<sup style="font-size:10px">세대</sup></td></tr>
+              <tr><th>세대수</th><td>77</td><td>73</td><td>73</td><td>77</td><td>75</td><td>78</td></tr>
+              <tr><th>112㎡</th><td>112A1</td><td>112A2</td><td>112A3</td><td colspan="3" style="background:#fbfaf6"></td>
+                <td rowspan="2" style="background:#6f6a60;color:#fff;font-weight:700">131<sup style="font-size:10px">세대</sup></td></tr>
+              <tr><th>세대수</th><td>46</td><td>43</td><td>42</td><td colspan="3" style="background:#fbfaf6"></td></tr>
+              <tr><th>128㎡</th><td>128A1</td><td>128A2</td><td>128A3</td><td colspan="3" style="background:#fbfaf6"></td>
+                <td rowspan="2" style="background:#6f6a60;color:#fff;font-weight:700">92<sup style="font-size:10px">세대</sup></td></tr>
+              <tr><th>세대수</th><td>31</td><td>30</td><td>31</td><td colspan="3" style="background:#fbfaf6"></td></tr>
+              <tr><th>PENT</th><td>200B</td><td>207F</td><td>209C</td><td>211E</td><td>214A</td><td>214D</td>
+                <td rowspan="2" style="background:#6f6a60;color:#fff;font-weight:700">6<sup style="font-size:10px">세대</sup></td></tr>
+              <tr><th>세대수</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+              <tr><th style="background:#f7f6f2">합계</th><td colspan="6" style="text-align:right;color:#777">전용면적 84·103·112·128㎡ 및 PENTHOUSE</td>
+                <td style="background:#b22a19;color:#fff;font-weight:700">3,216<sup style="font-size:10px">세대</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sp-tiny">※ 전용면적 84㎡ 2,534세대 · 103㎡ 453세대 · 112㎡ 131세대 · 128㎡ 92세대 · PENTHOUSE 6세대</p>
+
+        <div class="sp-note">
+          ※ 본 사이트상의 단지배치도는 소비자의 이해를 돕기 위한 것으로 제작 과정상 오류가 있을 수 있으니 반드시 견본주택에서 확인하시기 바랍니다.<br>
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.<br>
+          ※ 동·호 배치표는 방문 상담 시 견본주택에서 확인하실 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>원하는 동·호를 먼저 선택하세요<span>선착순 동·호 지정 계약중 · 대표문의 1800-6589</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 단지안내 · 커뮤니티 ─────────── -->
+  <section class="sp-page" id="p-community" data-group="complex" data-name="커뮤니티">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <p class="sp-lead" style="margin-top:0">사업 주체 사전 서비스 구축으로 커뮤니티 서비스 입주 지정 기간 내 운영 예정 (일부 서비스 제외)</p>
+        <h2 class="sp-hl" style="margin-top:8px">규모부터 시설까지 스케일이 다른 커뮤니티</h2>
+        <p class="sp-lead">지하 1층과 44층 스카이 커뮤니티에 광주 최대 규모의 주민공동시설이 들어섭니다.</p>
+      </div>
+
+      <div class="sp-sec tight">
+        <div class="sp-planfull">
+          <p class="cap">FLOOR PLAN</p>
+          <h5><span class="tag">B1F</span> 지하 1층 주민공동시설</h5>
+          <img src="img/community_b1.svg" alt="지하 1층 커뮤니티 시설 배치 개념도">
+        </div>
+        <div class="sp-g4">
+          <div><h4>다이닝라운지</h4><p>약 1년간 사업주체 비용지원</p></div>
+          <div><h4>피트니스 · GX</h4><p>전용 면적 규모의 피트니스와 GX룸</p></div>
+          <div><h4>사우나</h4><p>건식·습식 사우나</p></div>
+          <div><h4>실내체육관</h4><p>실내 스포츠 공간</p></div>
+          <div><h4>로비라운지</h4><p>호텔식 드롭오프 &amp; 로비 라운지</p></div>
+          <div><h4>그린램프 라이브러리</h4><p>관리형 독서실</p></div>
+          <div><h4>실내수영장</h4><p>사계절 이용 가능한 수영장</p></div>
+          <div><h4>어프로치타석</h4><p>스크린골프 · 어프로치타석</p></div>
+        </div>
+        <div class="sp-fac">
+          <figure><img src="img/dining.jpg" alt="다이닝라운지 (연출 이미지)"><figcaption>다이닝라운지</figcaption></figure>
+          <figure><img src="img/fitness.jpg" alt="피트니스 (연출 이미지)"><figcaption>피트니스</figcaption></figure>
+          <figure><img src="img/sauna.jpg" alt="사우나 (연출 이미지)"><figcaption>사우나</figcaption></figure>
+          <figure><img src="img/gym.jpg" alt="실내체육관 (연출 이미지)"><figcaption>실내체육관</figcaption></figure>
+          <figure><img src="img/lobby.jpg" alt="로비라운지 (연출 이미지)"><figcaption>로비라운지</figcaption></figure>
+          <figure><img src="img/library.jpg" alt="그린램프 라이브러리 (연출 이미지)"><figcaption>그린램프 라이브러리</figcaption></figure>
+          <figure><img src="img/pool.jpg" alt="실내수영장 (연출 이미지)"><figcaption>실내수영장</figcaption></figure>
+          <figure><img src="img/golf.jpg" alt="어프로치타석 (연출 이미지)"><figcaption>어프로치타석</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <div class="sp-planfull">
+          <p class="cap">FLOOR PLAN</p>
+          <h5><span class="tag">44F</span> 스카이 커뮤니티</h5>
+          <img src="img/community_44f.svg" alt="44층 스카이 커뮤니티 시설 배치 개념도">
+        </div>
+        <div class="sp-g4">
+          <div><h4>스카이라운지</h4><p>영풍문고 큐레이션</p></div>
+          <div><h4>게스트하우스</h4><p>방문객을 위한 6개 객실 (그랜드 3, 스탠다드 3)</p></div>
+          <div><h4>전용 엘리베이터</h4><p>스카이 커뮤니티 전용 동선으로 편리하게</p></div>
+          <div><h4>파노라마 뷰</h4><p>무등산과 도심을 한눈에</p></div>
+        </div>
+        <div class="sp-fac">
+          <figure><img src="img/sky_lounge.jpg" alt="스카이라운지 (연출 이미지)"><figcaption>스카이라운지</figcaption></figure>
+          <figure><img src="img/library.jpg" alt="스카이라운지(영풍문고 큐레이션) (연출 이미지)"><figcaption>영풍문고 큐레이션</figcaption></figure>
+          <figure><img src="img/guesthouse.jpg" alt="게스트하우스 (연출 이미지)"><figcaption>게스트하우스</figcaption></figure>
+          <figure><img src="img/lobby.jpg" alt="게스트하우스 라운지 (연출 이미지)"><figcaption>게스트하우스 라운지</figcaption></figure>
+        </div>
+        <div class="sp-note">
+          ※ 주민공동시설의 공간구획 및 규모는 특화계획 과정에서 다소 축소 및 조정될 수 있습니다.<br>
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.<br>
+          ※ 본 사이트에 표시된 마감재, 조경, 단지 시설 등 모든 사항은 인허가, 설계, 법규 등의 변경에 따라 실제 시공 시 내용이 달라질 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>광주 최대 규모 커뮤니티, 직접 보세요<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 단지안내 · 시스템 ─────────── -->
+  <section class="sp-page" id="p-system" data-group="complex" data-name="시스템">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">기술로 편리함을 만드는 스마트 리빙</h2>
+        <figure style="margin:clamp(16px,2.4vw,26px) 0 0">
+          <img src="img/robot_lobby.jpg" alt="청소와 운반 기능을 갖춘 AI 로봇 (연출 이미지)" style="display:block;width:100%;aspect-ratio:16/8;object-fit:cover">
+        </figure>
+        <div class="sp-g4" style="grid-template-columns:1fr;margin-top:14px">
+          <div style="border:0;padding-top:0">
+            <h4>청소와 운반 기능을 갖춘 ‘AI 로봇’</h4>
+            <p>자동 급배수, 충전 시스템을 탑재한 클린 로봇과 지하 주차장과 세대 간 짐을 옮겨주는 포터 로봇으로 주거의 편의성을 높입니다.</p>
+          </div>
+        </div>
+        <div class="sp-imgs c3" style="margin-top:16px">
+          <figure><img src="img/wallpad.jpg" alt="음성인식 월패드 (연출 이미지)"><figcaption>음성인식 월패드</figcaption></figure>
+          <figure><img src="img/app_ui.jpg" alt="스마트폰으로 제어하는 홈닉 앱 (연출 이미지)"><figcaption>홈닉 앱 제어</figcaption></figure>
+          <figure><img src="img/chute.jpg" alt="음식물 쓰레기 자동이송 시스템 (연출 이미지)"><figcaption>음식물 쓰레기 자동이송</figcaption></figure>
+        </div>
+        <div class="sp-g4" style="grid-template-columns:1fr 1fr;margin-top:6px">
+          <div><h4>음식물 쓰레기 자동이송 시스템</h4><p>층별 특별피난계단 전실에 공용 투입구가 설치되어 음식물 쓰레기를 위생적이고 편리하게 외부로 배출할 수 있습니다.</p></div>
+          <div><h4>홈 AI 스위치 · 음성인식 월패드</h4><p>스마트 센서로 생활 패턴을 분석하고 재실 유무를 감지해 조명·난방·온도를 제어하며, 방문자 확인부터 공동현관 문열림, 엘리베이터 호출까지 음성으로 제어합니다.</p></div>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">단지에 들어서는 순간 펼쳐지는 에코 라이프</span>앞선 생활의 여유와 랜드마크의 자부심</h2>
+        <div class="sp-eco">
+          <div class="e"><i>01</i><div><b>첨단 주차관제</b><span>진입차량의 효과적인 통제 및 소유차량 세대 통보</span></div></div>
+          <div class="e"><i>02</i><div><b>주차장 비상벨</b><span>비상상황을 외부에 알릴 수 있는 비상벨로 안전한 단지 생활</span></div></div>
+          <div class="e"><i>03</i><div><b>공용부문 모니터링</b><span>어린이놀이터, 지하주차장 등 비상상황 및 안전사고에 대처</span></div></div>
+          <div class="e"><i>04</i><div><b>확장형 주차공간</b><span>주차공간의 30% 이상을 2.6m의 확장형 주차공간으로 제공</span></div></div>
+          <div class="e"><i>05</i><div><b>주차장 LED 조명 적용</b><span>경제적이고 친환경적인 에너지 절감 LED 조명</span></div></div>
+          <div class="e"><i>06</i><div><b>신재생에너지</b><span>지열, 태양광 발전 등을 통해 공용관리비용 절감</span></div></div>
+          <div class="e"><i>07</i><div><b>첨단디지털시스템</b><span>초고속정보통신 1등급 수준, 지상파 디지털방송 등 첨단 수신설비 제공</span></div></div>
+          <div class="e"><i>08</i><div><b>내진설계 시스템</b><span>지진으로 인한 피해를 막기 위해 내진성능을 확보한 안전한 설계</span></div></div>
+          <div class="e"><i>09</i><div><b>맘스스테이션</b><span>통학차량의 안전한 승·하차를 위해 설치된 대기공간</span></div></div>
+          <div class="e"><i>10</i><div><b>무인택배시스템</b><span>택배나 등기 등을 운송자와 만나지 않고도 발송, 수령이 가능</span></div></div>
+        </div>
+      </div>
+
+      <div class="sp-sec">
+        <h2 class="sp-h2"><span class="sm">작은 것 하나까지도 꼼꼼히 배려한 스마트 라이프</span>일상의 가치를 높여주는 특별한 생활</h2>
+        <div class="sp-eco">
+          <div class="e"><i>01</i><div><b>층간소음 저감</b><span>완충재 성능 개선과 몰탈 두께 보강으로 향상된 바닥충격음 차단구조 적용</span></div></div>
+          <div class="e"><i>02</i><div><b>실별 온도조절</b><span>각 방별로 난방온도 제어, 비용절감 및 난방 불균형 해소</span></div></div>
+          <div class="e"><i>03</i><div><b>고급 비데·카운터형 세면대</b><span>품격있는 욕실을 만드는 고급 비데와 카운터형 세면대</span></div></div>
+          <div class="e"><i>04</i><div><b>센서형 싱크절수기</b><span>센서를 작동해 물을 조절하는 센서형 싱크절수기</span></div></div>
+          <div class="e"><i>05</i><div><b>빌트인 쿡탑 전기오븐</b><span>가스쿡탑, 전자레인지 기능이 통합된 효율적인 조리공간 확보</span></div></div>
+          <div class="e"><i>06</i><div><b>첨단 원격제어</b><span>휴대폰으로 난방, 가스차단밸브, 거실조명 등 원격제어</span></div></div>
+          <div class="e"><i>07</i><div><b>실시간 에너지모니터링</b><span>에너지 사용량을 실시간으로 측정하여 에너지 절약 생활화</span></div></div>
+          <div class="e"><i>08</i><div><b>대기전력차단</b><span>매번 플러그를 뽑지 않아도 되는 대기전력 차단 시스템</span></div></div>
+          <div class="e"><i>09</i><div><b>2.4m의 높은 천장고</b><span>쾌적한 생활을 위한 일반 공동주택 이상의 높은 천장고 적용</span></div></div>
+          <div class="e"><i>10</i><div><b>효율적인 LED 조명</b><span>각 세대 마다 에너지 절감 고효율 LED 조명 시공</span></div></div>
+          <div class="e"><i>11</i><div><b>입주 전 베이크아웃</b><span>세대 내 난방을 통해 집 안의 휘발성 화학물질 감소</span></div></div>
+          <div class="e"><i>12</i><div><b>청정공기 급배기</b><span>폐열은 회수하고 맑은 공기는 공급하며, 미세먼지 등은 차단하는 고성능 헤파필터 적용</span></div></div>
+        </div>
+        <div class="sp-note">
+          ※ 본 사이트에 사용된 CG 및 이미지 등은 소비자의 이해를 돕기 위한 연출, 제작된 것으로 실제와 다를 수 있습니다.<br>
+          ※ 본 사이트에 표시된 마감재, 단지 시설 등 모든 사항은 인허가, 설계, 법규 등의 변경에 따라 실제 시공 시 내용이 달라질 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>스마트 라이프, 직접 체험해 보세요<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 단지안내 · 홈 플랫폼 홈닉 ─────────── -->
+  <section class="sp-page" id="p-homeniq" data-group="complex" data-name="홈 플랫폼 홈닉">
+    <div class="sp-in">
+      <div class="sp-sec">
+        <h2 class="sp-hl">챔피언스시티는 삼성물산이 운영·관리하는<br>‘홈닉(Homeniq)’으로 입주민들을 위한<br>수준 높은 주거 서비스를 제공하겠습니다!</h2>
+        <div class="sp-imgs c2 wide" style="align-items:center">
+          <figure><img src="img/app_ui.jpg" alt="홈닉 앱 화면 (연출 이미지)"><figcaption>Homeniq App</figcaption></figure>
+          <div>
+            <p class="sp-desc">챔피언스시티는 홈닉을 통해 입주민에게 <b>스마트홈 플랫폼</b>을 제공합니다. 홈닉은 디지털 스마트홈 서비스와 다양한 주거 생활 서비스를 통합 제공하는 <b>올인원 플랫폼</b>을 지향합니다.</p>
+            <p class="sp-desc" style="margin-top:14px">입주민들은 홈닉을 통해 집 안에서 누리는 편안함은 물론 단지 내 커뮤니티시설, 생활 편의 서비스까지 손쉽게 이용하며 차별화된 스마트 라이프를 경험할 수 있습니다.</p>
+            <div class="sp-g4" style="grid-template-columns:1fr 1fr;margin-top:20px">
+              <div><h4>스마트홈</h4><p>조명·난방·가스·환기 원격 제어와 실시간 에너지 모니터링</p></div>
+              <div><h4>커뮤니티</h4><p>피트니스·수영장 등 시설 예약과 이용 현황 확인</p></div>
+              <div><h4>생활 서비스</h4><p>세탁, 청소, 배송 등 생활 편의 서비스 연계</p></div>
+              <div><h4>안전·보안</h4><p>방문자 확인, 공동현관 출입, 차량 입출입 알림</p></div>
+            </div>
+            <a class="sp-cta" href="tel:1800-6589" style="margin-top:22px">홈닉 상담 1800-6589
+              <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <div class="sp-note">
+          ※ 홈닉 App 이미지는 소비자의 이해를 돕기 위해 연출된 것으로 실제와 상이하거나 개별현장 여건에 따라 서비스가 불가할 수 있습니다.<br>
+          ※ 홈플랫폼 홈닉의 이용가능한 서비스는 우미건설과 삼성물산의 이용계약서에 따라 결정되며, 삼성물산에서 홍보하는 홈닉의 전체서비스 내용과 당현장에서 제공되는 서비스 내용은 실제와 상이하거나 서비스 이용이 불가할 수 있습니다.
+        </div>
+      </div>
+
+      <div class="sp-strip">
+        <p>입주민 전용 스마트홈 플랫폼 홈닉<span>대표문의 1800-6589 · 방문예약 접수중</span></p>
+        <div class="btns">
+          <a class="tel" href="tel:1800-6589">전화 상담 1800-6589</a>
+          <a class="book js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
 <!-- ================= 헤더 ================= -->
 <header id="hdr">
   <div class="hd-in">
@@ -1510,37 +2961,24 @@ input[type="date"].inp{color:#111}
     <nav class="gnb" aria-label="주요 메뉴">
       <ul>
         <li>
-          <a href="#home">사업안내</a>
+          <a href="#/about/overview">사업안내</a>
           <div class="sub">
-            <a href="#home">사업개요</a><a href="#life">브랜드</a><a href="#location">사업지 안내</a>
-            <a href="#life">하이엔드 라이프</a><a href="#landmark">항공 VR</a>
+            <a href="#/about/overview">사업개요</a><a href="#/about/environment">사업지 안내</a>
+            <a href="#/about/life">하이엔드 라이프</a><a href="#/about/news">개발호재</a>
           </div>
         </li>
         <li>
-          <a href="#landmark">마스터 플랜</a>
-          <div class="sub"><a href="#landmark">복합용도개발(MXD)</a><a href="#life">글로벌 스페셜리스트</a><a href="#life">더현대 광주</a></div>
+          <a href="#/master/mxd">마스터 플랜</a>
+          <div class="sub"><a href="#/master/mxd">복합용도개발(MXD)</a><a href="#/master/thehyundai">더현대 광주</a></div>
         </li>
         <li>
-          <a href="#unit" class="js-open-reserve">분양안내</a>
-          <div class="sub"><a href="#unit">모집공고</a><a href="#unit">공급안내</a><a href="#unit">계약안내</a></div>
+          <a href="#/plan/84">평면안내</a>
+          <div class="sub"><a href="#/plan/84">84㎡</a><a href="#/plan/103">103㎡</a><a href="#/plan/112">112㎡</a><a href="#/plan/128">128㎡</a><a href="#/plan/pent">PENTHOUSE</a></div>
         </li>
         <li>
-          <a href="#unit">평면안내</a>
-          <div class="sub"><a href="#unit">84㎡</a><a href="#unit">103㎡</a><a href="#unit">112㎡</a><a href="#unit">128㎡</a><a href="#unit">PENTHOUSE</a></div>
+          <a href="#/complex/design">단지안내</a>
+          <div class="sub"><a href="#/complex/design">단지설계</a><a href="#/complex/chart">단지배치도</a><a href="#/complex/community">커뮤니티</a><a href="#/complex/system">시스템</a><a href="#/complex/homeniq">홈 플랫폼 홈닉</a></div>
         </li>
-        <li>
-          <a href="#life">단지안내</a>
-          <div class="sub"><a href="#life">단지설계</a><a href="#location">단지배치도</a><a href="#life">커뮤니티</a><a href="#life">시스템</a></div>
-        </li>
-        <li>
-          <a href="#home">홍보센터</a>
-          <div class="sub"><a href="#home">이벤트 일정</a><a href="#home">보도자료</a><a href="#home">홍보영상</a></div>
-        </li>
-        <li>
-          <a href="#unit">VR 홍보관</a>
-          <div class="sub"><a href="#unit">84㎡A</a><a href="#unit">84㎡D</a><a href="#unit">103㎡A3</a><a href="#unit">128㎡A2</a></div>
-        </li>
-        <li><a href="tel:1800-6589">고객문의(계약자 전용)</a></li>
       </ul>
     </nav>
 
@@ -1558,10 +2996,34 @@ input[type="date"].inp{color:#111}
 <!-- 전체 메뉴 -->
 <div id="mnav" aria-hidden="true">
   <div class="mv-grid">
-    <div><h3>ABOUT</h3><ul><li><a href="#home">사업개요</a></li><li><a href="#life">브랜드</a></li><li><a href="#location">사업지 안내</a></li></ul></div>
-    <div><h3>MASTER PLAN</h3><ul><li><a href="#landmark">복합용도개발(MXD)</a></li><li><a href="#life">더현대 광주</a></li><li><a href="#life">하이엔드 라이프</a></li></ul></div>
-    <div><h3>UNIT</h3><ul><li><a href="#unit">84㎡</a></li><li><a href="#unit">103㎡</a></li><li><a href="#unit">112㎡</a></li><li><a href="#unit">128㎡</a></li><li><a href="#unit">PENTHOUSE</a></li></ul></div>
-    <div><h3>CONTACT</h3><ul><li><a href="tel:1800-6589">전화 상담 1800-6589</a></li><li><a href="#" class="js-open-reserve">방문예약</a></li></ul></div>
+    <div><h3>ABOUT</h3><ul>
+      <li><a href="#/about/overview">사업개요</a></li>
+      <li><a href="#/about/environment">사업지 안내</a></li>
+      <li><a href="#/about/life">하이엔드 라이프</a></li>
+      <li><a href="#/about/news">개발호재</a></li>
+    </ul></div>
+    <div><h3>MASTER PLAN</h3><ul>
+      <li><a href="#/master/mxd">복합용도개발(MXD)</a></li>
+      <li><a href="#/master/thehyundai">더현대 광주</a></li>
+    </ul></div>
+    <div><h3>UNIT</h3><ul>
+      <li><a href="#/plan/84">84㎡</a></li>
+      <li><a href="#/plan/103">103㎡</a></li>
+      <li><a href="#/plan/112">112㎡</a></li>
+      <li><a href="#/plan/128">128㎡</a></li>
+      <li><a href="#/plan/pent">PENTHOUSE</a></li>
+    </ul></div>
+    <div><h3>COMPLEX</h3><ul>
+      <li><a href="#/complex/design">단지설계</a></li>
+      <li><a href="#/complex/chart">단지배치도</a></li>
+      <li><a href="#/complex/community">커뮤니티</a></li>
+      <li><a href="#/complex/system">시스템</a></li>
+      <li><a href="#/complex/homeniq">홈 플랫폼 홈닉</a></li>
+    </ul></div>
+    <div><h3>CONTACT</h3><ul>
+      <li><a href="tel:1800-6589">전화 상담 1800-6589</a></li>
+      <li><a href="#reserve" class="js-open-reserve">방문예약</a></li>
+    </ul></div>
   </div>
   <div class="mv-foot">
     <a class="mv-tel" href="tel:1800-6589">1800 - 6589</a>
@@ -1587,9 +3049,7 @@ input[type="date"].inp{color:#111}
   <a class="qb q-tel" href="tel:1800-6589" aria-label="대표 상담전화 1800-6589">
     <svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.2l1.6 4-2 1.4a12.5 12.5 0 0 0 6.2 6.2l1.4-2 4 1.6v2.2a2.4 2.4 0 0 1-2.6 2.4C11 19.2 4.8 13 4.2 6.1A2.4 2.4 0 0 1 6.6 3.5Z"/></svg>
   </a>
-  <a class="qb q-yt" href="#home" aria-label="홍보영상">
-    <svg viewBox="0 0 24 24"><path d="M4 7.5h16v9H4z"/><path d="M10.5 9.8v4.4l4-2.2z"/></svg>
-  </a>
+  
   <a class="qb q-pop js-open-reserve" href="#reserve" aria-label="방문예약">방문<br>예약</a>
   <button class="qb q-top" id="toTop" type="button" aria-label="맨 위로">
     <svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
@@ -2477,5 +3937,144 @@ $("#aClear").addEventListener("click", () => {
 })();
 </script>
 <script>(function(){var n=document.querySelectorAll('img[data-ref]'),m;for(var i=0;i<n.length;i++){m=document.getElementById('dupimg'+n[i].getAttribute('data-ref'));if(m)n[i].src=m.getAttribute('src');}})();</script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   13. 서브 페이지 라우팅 (#/group/page) · 탭 · 평면 타입 전환
+   ══════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  var app = document.getElementById("subApp");
+  if (!app) return;
+
+  var titleEl = document.getElementById("spTitle");
+  var tabBars = Array.prototype.slice.call(document.querySelectorAll(".sp-tabs"));
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".sp-page"));
+  var TITLES = { about: "사업안내", master: "마스터 플랜", plan: "평면안내", complex: "단지안내" };
+  var BASE_TITLE = document.title;
+  var curPage = null;
+
+  function show(group, page) {
+    var target = document.getElementById("p-" + page);
+    if (!target || target.getAttribute("data-group") !== group) return false;
+
+    pages.forEach(function (el) { el.classList.toggle("on", el === target); });
+    tabBars.forEach(function (bar) {
+      var on = bar.getAttribute("data-group") === group;
+      bar.classList.toggle("on", on);
+      if (on) {
+        Array.prototype.forEach.call(bar.querySelectorAll("a"), function (a) {
+          a.classList.toggle("on", a.getAttribute("data-page") === page);
+        });
+      }
+    });
+    if (titleEl) titleEl.textContent = TITLES[group] || "";
+    document.documentElement.classList.add("sub-open");
+    app.setAttribute("aria-hidden", "false");
+    app.scrollTop = 0;
+
+    var name = target.getAttribute("data-name") || "";
+    document.title = name + " | 챔피언스시티 분양 안내";
+    if (curPage !== target && typeof window.__ccReveal === "function") window.__ccReveal(target);
+    curPage = target;
+    return true;
+  }
+
+  function close() {
+    document.documentElement.classList.remove("sub-open");
+    app.setAttribute("aria-hidden", "true");
+    pages.forEach(function (el) { el.classList.remove("on"); });
+    document.title = BASE_TITLE;
+    curPage = null;
+  }
+
+  function route() {
+    var m = (location.hash || "").match(/^#\/(about|master|plan|complex)\/([a-z0-9]+)/i);
+    if (m) {
+      if (!show(m[1].toLowerCase(), m[2].toLowerCase())) close();
+    } else {
+      close();
+    }
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+
+  /* 로고 클릭 → 홈 */
+  Array.prototype.forEach.call(document.querySelectorAll("#hdr .logo, #subApp .sp-brand"), function (l) {
+    l.style.cursor = "pointer";
+    l.addEventListener("click", function () { location.hash = "#home"; });
+  });
+
+  /* 모바일 전체메뉴: 서브페이지 위에서도 헤더가 어둡게 보이도록 (열림 상태를 그대로 반영) */
+  var mnavEl = document.getElementById("mnav");
+  if (mnavEl) {
+    var syncMnav = function () {
+      document.documentElement.classList.toggle("mnav-open", mnavEl.classList.contains("open"));
+    };
+    if ("MutationObserver" in window) {
+      new MutationObserver(syncMnav).observe(mnavEl, { attributes: true, attributeFilter: ["class"] });
+    } else {
+      var burgerEl = document.getElementById("burger");
+      if (burgerEl) burgerEl.addEventListener("click", function () { setTimeout(syncMnav, 0); });
+      mnavEl.addEventListener("click", function () { setTimeout(syncMnav, 0); });
+    }
+    syncMnav();
+  }
+
+  /* ── 평면안내: 세부 타입 전환 ── */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-plan]"), function (box) {
+    var data = [];
+    try { data = JSON.parse(box.getAttribute("data-plan")); } catch (e) { data = []; }
+    if (!data.length) return;
+    var pageId = box.id.replace("plan-", "");
+    var btns = Array.prototype.slice.call(box.querySelectorAll(".sp-types button"));
+    var big = box.querySelector("[data-f='type']");
+    var hh = box.querySelector("[data-f='hh']");
+    var desc = box.querySelector("[data-f='desc']");
+    var areaEls = {
+      "전용면적": box.querySelector("[data-a='전용면적']"),
+      "주거공용면적": box.querySelector("[data-a='주거공용면적']"),
+      "공급면적": box.querySelector("[data-a='공급면적']"),
+      "기타공용면적": box.querySelector("[data-a='기타공용면적']"),
+      "계약면적": box.querySelector("[data-a='계약면적']")
+    };
+    var ctas = Array.prototype.slice.call(box.querySelectorAll("[data-unit]"));
+
+    function pick(k) {
+      var d = data[k];
+      if (!d) return;
+      btns.forEach(function (b, i) { b.classList.toggle("on", i === k); b.setAttribute("aria-selected", i === k ? "true" : "false"); });
+      if (big) big.textContent = d.type;
+      if (hh) hh.innerHTML = d.hh;
+      if (desc) desc.textContent = d.phrase;
+      Object.keys(areaEls).forEach(function (key) {
+        if (areaEls[key]) areaEls[key].innerHTML = d.areas[key] + "<em>㎡</em>";
+      });
+      ctas.forEach(function (c) { c.setAttribute("data-unit", d.type); });
+      var img = box.querySelector(".sp-planbox img");
+      if (img && d.img) img.src = d.img;
+      if (img) img.alt = d.type + " 타입 평면도 (연출 이미지)";
+    }
+
+    btns.forEach(function (b, k) {
+      b.addEventListener("click", function () { pick(k); });
+    });
+    pick(0);
+
+    /* '이 타입 방문예약' → 예약 폼 관심 평형 선택 */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-unit].js-open-reserve"), function (c) {
+      c.addEventListener("click", function () {
+        var v = c.getAttribute("data-unit") || "";
+        var key = v.charAt(0) === "2" ? "PENT" : v.replace(/[^0-9]/g, "").slice(0, 3);
+        var radios = document.querySelectorAll('input[name="unitType"]');
+        Array.prototype.forEach.call(radios, function (r) {
+          if (r.value === key + "㎡" || r.value === "PENT" && key === "PENT") r.checked = true;
+        });
+      });
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

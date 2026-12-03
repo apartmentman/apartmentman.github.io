@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1100 860" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR', sans-serif">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#e9e5da" stroke-width="1"/></pattern>
+  <linearGradient id="parkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe7d3"/><stop offset="1" stop-color="#d3ddc4"/></linearGradient>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".13"/></filter>
+</defs>
+<rect width="1100" height="860" fill="#f6f4ee"/>
+<rect width="1100" height="860" fill="url(#grid)" opacity=".7"/>
+<!-- 단지 경계 -->
+<path d="M150 200 L980 168 L1010 700 L180 730 Z" fill="#fbfaf6" stroke="#b22a19" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- 문화공원 / 상업 / 도로 -->
+<rect x="150" y="120" width="250" height="120" rx="6" fill="url(#parkg)"/>
+<rect x="606" y="690" width="300" height="90" rx="4" fill="#e7e1d4"/>
+<path d="M60 760 H1040" stroke="#e2ddd1" stroke-width="26"/>
+<path d="M60 760 H1040" stroke="#ffffff" stroke-width="2" stroke-dasharray="18 14" opacity=".9"/>
+<path d="M60 140 H1040" stroke="#e2ddd1" stroke-width="18"/>
+<path d="M1040 120 V780" stroke="#e2ddd1" stroke-width="20"/>
+<!-- 센트럴파크 -->
+<path d="M330 560 C 420 500, 520 560, 600 520 C 680 480, 740 520, 790 560 C 740 640, 620 690, 520 680 C 420 670, 360 620, 330 560 Z" fill="url(#parkg)"/>
+<path d="M360 566 C 440 520, 520 574, 600 534 C 664 502, 726 534, 768 566" fill="none" stroke="#c9d6b7" stroke-width="3"/>
+
+<g transform="translate(300 640) rotate(-8) scale(1.00)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="281" y="631" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="300" y="644.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">101동</text></g>
+<g transform="translate(232 470) rotate(6) scale(1.00)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="213" y="461" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="232" y="474.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">102동</text></g>
+<g transform="translate(300 320) rotate(-4) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="281" y="311" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="300" y="324.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">103동</text></g>
+<g transform="translate(470 330) rotate(8) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="451" y="321" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="470" y="334.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">104동</text></g>
+<g transform="translate(520 480) rotate(-6) scale(1.04)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="501" y="471" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="520" y="484.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">105동</text></g>
+<g transform="translate(640 300) rotate(4) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="621" y="291" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="640" y="304.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">106동</text></g>
+<g transform="translate(470 640) rotate(10) scale(1.00)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="451" y="631" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="470" y="644.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">107동</text></g>
+<g transform="translate(700 660) rotate(-6) scale(1.00)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="681" y="651" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="700" y="664.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">108동</text></g>
+<g transform="translate(800 500) rotate(8) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="781" y="491" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="800" y="504.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">109동</text></g>
+<g transform="translate(690 400) rotate(-4) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="671" y="391" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="690" y="404.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">110동</text></g>
+<g transform="translate(850 380) rotate(6) scale(0.91)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="831" y="371" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="850" y="384.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">111동</text></g>
+<g transform="translate(840 250) rotate(-6) scale(0.96)"><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="#ded6c6" stroke="#c6bda9" stroke-width="1.2"/><path d="M-30 -42 h18 v18 h24 v-18 h18 v42 h18 v18 h-18 v42 h-18 v-18 h-24 v18 h-18 v-42 h-18 v-18 h18 z" fill="none" stroke="#ffffff" stroke-width="0.6" opacity=".6"/></g>
+<g><rect x="821" y="241" width="38" height="19" rx="3" fill="#2b2b2b"/><text x="840" y="254.5" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">112동</text></g>
+<text x="330" y="212" text-anchor="middle" font-size="12.5" fill="#3f7d3a" font-weight="600">문화공원 2</text>
+<text x="830" y="150" text-anchor="middle" font-size="12.5" fill="#3f7d3a" font-weight="600">문화공원 1</text>
+<text x="756" y="745" text-anchor="middle" font-size="12.5" fill="#8a4a3a" font-weight="600">챔피언스몰</text>
+<text x="620" y="545" text-anchor="middle" font-size="12.5" fill="#3f7d3a" font-weight="600">센트럴파크</text>
+<text x="662" y="618" text-anchor="middle" font-size="12.5" fill="#3f7d3a" font-weight="600">어린이집</text>
+<text x="858" y="640" text-anchor="middle" font-size="12.5" fill="#3f7d3a" font-weight="600">유아놀이터</text>
+<text x="392" y="706" text-anchor="middle" font-size="12.5" fill="#8a4a3a" font-weight="600">티하우스</text>
+<text x="730" y="240" text-anchor="middle" font-size="12.5" fill="#8a4a3a" font-weight="600">하늘정원</text>
+<text x="880" y="596" text-anchor="middle" font-size="12.5" fill="#8a4a3a" font-weight="600">그린프라자</text>
+<text x="330" y="784" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">관리사무소</text>
+<text x="228" y="716" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">경로당</text>
+<text x="560" y="726" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">작은도서관</text>
+<!-- 범례 / 방위 -->
+<g transform="translate(40 40)">
+  <rect width="230" height="96" rx="3" fill="#ffffff" opacity=".92" stroke="#e6e2d7"/>
+  <rect x="16" y="20" width="14" height="14" fill="#ded6c6" stroke="#c6bda9"/>
+  <text x="40" y="32" font-size="11.5" fill="#5c5850">공동주택 (101~112동)</text>
+  <rect x="16" y="44" width="14" height="14" fill="#d8e3c9"/>
+  <text x="40" y="56" font-size="11.5" fill="#5c5850">조경 · 공원</text>
+  <rect x="16" y="68" width="14" height="14" fill="#e7e1d4"/>
+  <text x="40" y="80" font-size="11.5" fill="#5c5850">상업시설 · 부대시설</text>
+</g>
+<g transform="translate(1020 80)">
+  <circle r="24" fill="#ffffff" stroke="#e6e2d7"/>
+  <path d="M0 -14 L5 6 L0 2 L-5 6 Z" fill="#b22a19"/>
+  <text x="0" y="20" text-anchor="middle" font-size="9" fill="#8a857b">N</text>
+</g>
+<text x="1060" y="820" text-anchor="end" font-size="11" fill="#a5a096">1차 단지배치도 (개념도)</text>
+</svg>

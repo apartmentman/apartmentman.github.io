@@ -1,0 +1,138 @@
+<svg viewBox="0 0 1200 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="riv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6e8f1"/><stop offset="1" stop-color="#c2dbe9"/>
+    </linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#dcd7cd"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#f4f2ed"/>
+
+  <!-- 필지 -->
+  <g fill="#ebe7df">
+    <rect x="70" y="150" width="96" height="70"/><rect x="176" y="150" width="70" height="70"/>
+    <rect x="256" y="150" width="110" height="70"/><rect x="70" y="230" width="86" height="60"/>
+    <rect x="166" y="230" width="80" height="60"/><rect x="256" y="230" width="70" height="60"/>
+    <rect x="336" y="150" width="72" height="140"/>
+    <rect x="560" y="130" width="120" height="90"/><rect x="690" y="130" width="90" height="90"/>
+    <rect x="790" y="130" width="120" height="90"/><rect x="920" y="130" width="80" height="90"/>
+    <rect x="1010" y="130" width="130" height="90"/>
+    <rect x="560" y="232" width="100" height="60"/><rect x="670" y="232" width="110" height="60"/>
+    <rect x="790" y="232" width="100" height="60"/><rect x="900" y="232" width="110" height="60"/>
+    <rect x="1010" y="232" width="90" height="60"/>
+    <rect x="70" y="360" width="110" height="80"/><rect x="190" y="360" width="80" height="80"/>
+    <rect x="280" y="360" width="100" height="80"/>
+    <rect x="700" y="360" width="90" height="80"/><rect x="800" y="360" width="120" height="80"/>
+    <rect x="930" y="360" width="90" height="80"/><rect x="1030" y="360" width="110" height="80"/>
+    <rect x="70" y="470" width="90" height="70"/><rect x="170" y="470" width="70" height="70"/>
+    <rect x="700" y="470" width="120" height="70"/><rect x="830" y="470" width="80" height="70"/>
+    <rect x="920" y="470" width="110" height="70"/><rect x="1040" y="470" width="100" height="70"/>
+    <rect x="70" y="700" width="120" height="90"/><rect x="200" y="700" width="90" height="90"/>
+    <rect x="70" y="800" width="100" height="80"/><rect x="180" y="800" width="110" height="80"/>
+    <rect x="640" y="700" width="110" height="90"/><rect x="760" y="700" width="90" height="90"/>
+    <rect x="860" y="700" width="120" height="90"/><rect x="990" y="700" width="130" height="90"/>
+    <rect x="640" y="800" width="120" height="80"/><rect x="770" y="800" width="80" height="80"/>
+    <rect x="860" y="800" width="110" height="80"/>
+  </g>
+  <rect width="1200" height="1000" fill="url(#dots)" opacity=".45"/>
+
+  <!-- 영산강 -->
+  <path d="M-30 116 C 140 86, 250 186, 380 150 C 500 118, 560 56, 760 50"
+        fill="none" stroke="url(#riv)" stroke-width="24"/>
+  <text x="300" y="190" font-size="12" fill="#83a9bd" font-family="Noto Sans KR, sans-serif">영산강</text>
+
+  <!-- 주요 도로 -->
+  <g stroke="#e2ddd4" stroke-width="20" stroke-linecap="round" fill="none">
+    <path d="M-30 560 H 1230"/><path d="M450 -20 V 1030"/><path d="M980 -20 V 1030"/><path d="M120 330 H 1050"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="15" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M-30 560 H 1230"/><path d="M450 -20 V 1030"/><path d="M980 -20 V 1030"/><path d="M120 330 H 1050"/>
+  </g>
+  <g stroke="#d3cec4" stroke-width="1" stroke-dasharray="8 9">
+    <path d="M-30 560 H 1230"/><path d="M450 -20 V 1030"/>
+  </g>
+  <!-- 보조 도로 -->
+  <g stroke="#eae6de" stroke-width="8" fill="none">
+    <path d="M330 130 H 330 V 700"/><path d="M560 120 V 700"/><path d="M800 130 V 700"/>
+    <path d="M70 660 H 600"/><path d="M640 660 H 1140"/>
+    <path d="M70 430 H 340"/><path d="M640 430 H 1140"/>
+  </g>
+
+  <!-- 순환로 -->
+  <path d="M50 470 C 300 452, 520 640, 1180 520" fill="none" stroke="#e9b878" stroke-width="7" stroke-dasharray="14 8"/>
+  <path d="M300 1010 C 380 790, 660 770, 1200 640" fill="none" stroke="#e9b878" stroke-width="7" stroke-dasharray="14 8"/>
+
+  <!-- 지하철 -->
+  <path d="M-30 640 C 260 606, 640 690, 1200 616" fill="none" stroke="#8fae7c" stroke-width="4" opacity=".75"/>
+  <circle cx="700" cy="650" r="5" fill="#fff" stroke="#8fae7c" stroke-width="3"/>
+  <circle cx="300" cy="628" r="5" fill="#fff" stroke="#8fae7c" stroke-width="3"/>
+
+  <!-- 라벨 -->
+  <g font-family="Noto Sans KR, sans-serif" fill="#6b675f" font-size="11.5">
+    <text x="470" y="548">상무대로</text>
+    <text x="560" y="520" font-size="11" fill="#6f6a62">상무지구</text>
+    <text x="440" y="330" transform="rotate(90 440 330)">죽봉대로</text>
+    <text x="86" y="140" font-size="12" fill="#57534c">동림동</text>
+    <text x="588" y="176" font-size="12" fill="#57534c">운천역</text>
+    <text x="700" y="268" font-size="11" fill="#6f6a62">광주시청</text>
+    <text x="352" y="250" font-size="11" fill="#6f6a62">상무중앙로</text>
+    <text x="820" y="176" font-size="11" fill="#6f6a62">NC백화점</text>
+    <text x="836" y="268" font-size="11" fill="#6f6a62">롯데마트</text>
+    <text x="1030" y="176" font-size="11" fill="#6f6a62">상무역</text>
+    <text x="88" y="500" font-size="11" fill="#6f6a62">신세계백화점</text>
+    <text x="196" y="512" font-size="11" fill="#6f6a62">시립교회</text>
+    <text x="470" y="102" font-size="11" fill="#6f6a62">광주천</text>
+    <text x="700" y="960" font-size="11" fill="#6f6a62">백운광장</text>
+    <text x="1030" y="420" font-size="11" fill="#6b675f">무등산</text>
+    <text x="640" y="420" font-size="11" fill="#6f6a62">금호지구</text>
+    <text x="820" y="960" font-size="11" fill="#6f6a62">서구청</text>
+    <text x="220" y="720" font-size="11" fill="#6f6a62">풍암지구</text>
+  </g>
+
+  <!-- 사업지 -->
+  <g>
+    <path d="M600 420 l58 -14 52 24 -6 52 -62 14 -50 -24z" fill="#b22a19" stroke="#ffffff" stroke-width="2"/>
+    <g stroke="#ffffff" stroke-width="1" opacity=".5">
+      <path d="M612 448 l48 40M640 418 l44 50M600 476 l58 -14"/>
+    </g>
+    <rect x="536" y="368" width="104" height="26" fill="#2c3d47" rx="2"/>
+    <text x="588" y="386" font-size="12" fill="#fff" text-anchor="middle" font-family="Noto Sans KR, sans-serif">챔피언스시티</text>
+    <path d="M588 394 V 420" stroke="#2c3d47" stroke-width="1"/>
+  </g>
+
+
+  <!-- 확대 렌즈 -->
+  <g>
+    <circle cx="300" cy="610" r="238" fill="#f4f2ed" stroke="#b22a19" stroke-width="2.5"/>
+    <g>
+      <g fill="#eae5dc">
+        <rect x="110" y="450" width="96" height="66"/><rect x="216" y="450" width="70" height="66"/>
+        <rect x="110" y="526" width="110" height="70"/>
+        <rect x="330" y="440" width="90" height="70"/><rect x="330" y="520" width="80" height="60"/>
+        <rect x="120" y="660" width="100" height="90"/><rect x="230" y="660" width="70" height="90"/>
+        <rect x="310" y="660" width="100" height="80"/>
+      </g>
+      <g stroke="#ffffff" stroke-width="13" stroke-linecap="round" fill="none">
+        <path d="M50 590 H 545"/><path d="M300 380 V 840"/>
+      </g>
+      <g stroke="#e9b878" stroke-width="4" stroke-dasharray="9 6" fill="none">
+        <path d="M60 720 C 200 690, 380 760, 540 700"/>
+      </g>
+      <!-- 확대된 사업지 -->
+      <path d="M296 552 l56 -10 46 22 -5 46 -58 12 -44 -20z" fill="#b22a19" stroke="#fff" stroke-width="1.8"/>
+      <g stroke="#fff" stroke-width="1" opacity=".5">
+        <path d="M310 578 l46 36M334 546 l40 46M296 606 l54 -10"/>
+      </g>
+      <g font-family="Noto Sans KR, sans-serif" font-size="10" fill="#6b675f">
+        <text x="128" y="530">광주기아</text><text x="128" y="544">챔피언스필드</text>
+        <text x="352" y="608">더현대 광주</text><text x="352" y="622">(공사중)</text>
+        <text x="138" y="700">시립교회</text>
+        <text x="120" y="482" font-size="10" fill="#6f6a62">서림로</text>
+      </g>
+      <rect x="286" y="640" width="112" height="24" fill="#b22a19" rx="2"/>
+      <text x="342" y="657" font-size="11.5" fill="#fff" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-weight="700">챔피언스시티</text>
+    </g>
+  </g>
+</svg>
