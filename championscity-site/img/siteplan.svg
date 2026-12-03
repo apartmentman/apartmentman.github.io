@@ -55,16 +55,7 @@
 <text x="330" y="784" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">관리사무소</text>
 <text x="228" y="716" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">경로당</text>
 <text x="560" y="726" text-anchor="middle" font-size="12.5" fill="#5f5a52" font-weight="600">작은도서관</text>
-<!-- 범례 / 방위 -->
-<g transform="translate(40 40)">
-  <rect width="230" height="96" rx="3" fill="#ffffff" opacity=".92" stroke="#e6e2d7"/>
-  <rect x="16" y="20" width="14" height="14" fill="#ded6c6" stroke="#c6bda9"/>
-  <text x="40" y="32" font-size="11.5" fill="#5c5850">공동주택 (101~112동)</text>
-  <rect x="16" y="44" width="14" height="14" fill="#d8e3c9"/>
-  <text x="40" y="56" font-size="11.5" fill="#5c5850">조경 · 공원</text>
-  <rect x="16" y="68" width="14" height="14" fill="#e7e1d4"/>
-  <text x="40" y="80" font-size="11.5" fill="#5c5850">상업시설 · 부대시설</text>
-</g>
+<!-- 방위 -->
 <g transform="translate(1020 80)">
   <circle r="24" fill="#ffffff" stroke="#e6e2d7"/>
   <path d="M0 -14 L5 6 L0 2 L-5 6 Z" fill="#b22a19"/>

@@ -1391,6 +1391,11 @@ html.sub-open #subApp{display:block}
 /* 서브페이지 위 전체메뉴는 불투명 배경(뒤 본문 비침 방지) */
 #mnav{background:#0c0c0c}
 
+/* 단지배치도 범례 */
+.sp-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;padding:0;list-style:none}
+.sp-legend li{display:flex;align-items:center;gap:7px;font-size:12px;color:#7c776e;letter-spacing:-.01em}
+.sp-legend i{display:block;width:14px;height:14px;border:1px solid #d5d0c2}
+
 </style>
 </head>
 <body>
@@ -2713,6 +2718,11 @@ html.sub-open #subApp{display:block}
         <figure style="margin:clamp(16px,2.4vw,26px) 0 0;border:1px solid #ecebe6;background:#f8f7f3">
           <img src="img/siteplan.svg" alt="챔피언스시티 1차 단지배치도 (동·시설 표시)" style="display:block;width:100%;height:auto">
         </figure>
+        <ul class="sp-legend">
+          <li><i style="background:#ded6c6"></i>공동주택 (101~112동)</li>
+          <li><i style="background:#d8e3c9"></i>조경 · 공원</li>
+          <li><i style="background:#e7e1d4"></i>상업시설 · 부대시설</li>
+        </ul>
 
         <div class="sp-imgs c4" style="margin-top:12px">
           <figure><img src="img/garden.jpg" alt="센트럴파크 (연출 이미지)"><figcaption>센트럴파크</figcaption></figure>
