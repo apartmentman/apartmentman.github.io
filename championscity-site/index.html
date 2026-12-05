@@ -1397,6 +1397,11 @@ html.sub-open #subApp{display:block}
 .sp-legend i{display:block;width:14px;height:14px;border:1px solid #d5d0c2}
 
 .map-wrap img.loc-map{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#f4f2ed}
+
+/* 좁은 화면에서 계약 안내 문구가 잘리지 않고 두 줄로 표시되게 */
+@media (max-width:400px){
+  .un-note{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
+}
 </style>
 </head>
 <body>
