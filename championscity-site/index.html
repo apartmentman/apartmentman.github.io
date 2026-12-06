@@ -201,16 +201,9 @@ html[data-tone="red"] #hdr .logo{text-shadow:0 1px 3px rgba(0,0,0,.65)}
 .hd-in{position:relative;display:flex;align-items:center;width:100%;height:100%;z-index:2}
 .logo{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .logo svg{width:42px;height:38px;fill:currentColor;color:var(--red)}
-.logo .lgo-t{display:block;line-height:1.05}
-.logo .lgo-t em{
-  display:block;font-family:"Jost",sans-serif;font-size:9px;font-weight:500;
-  letter-spacing:.22em;color:currentColor;opacity:.85;margin-bottom:2px;
-}
-.logo .lgo-t strong{
-  display:block;font-family:"Jost",sans-serif;font-size:19px;font-weight:700;
-  letter-spacing:.06em;color:currentColor;line-height:1;
-}
-.logo .lgo-t strong span{display:block}
+.logo img{display:block;height:38px;width:auto}
+.logo .lgo-co{display:none}
+.logo .lgo-wh{display:block}
 
 /* 1차 메뉴 */
 .gnb{flex:1 1 auto;min-width:0;margin-left:clamp(10px,2vw,40px);margin-right:clamp(10px,2vw,40px);height:100%}
@@ -718,9 +711,7 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .foot-top button{display:flex;align-items:center;gap:8px;font-family:"Jost",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:#fff}
 .foot-top svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
 .foot-brand{display:flex;align-items:center;gap:16px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:16px}
-.foot-brand .logo svg{color:#fff;width:38px;height:34px}
-.foot-brand .logo .lgo-t strong{font-size:17px}
-.foot-brand .logo .lgo-t em{font-size:8px}
+.foot-brand .logo img{height:32px}
 .foot-brand .tel{margin-left:auto;margin-right:94px;font-family:"Jost",sans-serif;font-size:15px;color:#fff;letter-spacing:.04em}
 .foot-info{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:16px 90px 12px 0;font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.95}
 .foot-info p b{color:#fff;font-weight:500}
@@ -742,6 +733,7 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 }
 .rp-bar .logo{color:#111}
 .rp-bar .logo svg{color:var(--red)}
+.rp-bar .logo img{height:32px}
 .rp-bar .rp-tel{margin-left:auto;font-family:"Jost",sans-serif;font-size:15px;color:#111;letter-spacing:.03em}
 .rp-bar .rp-close{margin-left:22px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#555}
 .rp-bar .rp-close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -906,8 +898,7 @@ input[type="date"].inp{color:#111}
   .cta{height:36px;padding:0 13px;font-size:13px}
   .cta-arrow{display:none}
   .logo svg{width:30px;height:27px}
-  .logo .lgo-t strong{font-size:14px}
-  .logo .lgo-t em{font-size:7px}
+  .logo img{height:26px}
   .burger{width:22px;margin-left:14px}
   .slide{padding-bottom:56px}
   .sd-home{padding-bottom:0}
@@ -1404,6 +1395,15 @@ html.sub-open #subApp{display:block}
 @media (max-width:400px){
   .un-note{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}
 }
+/* 공식 로고 적용: 어두운 배경 위에는 흰색 로고(logo-wh), 밝은 배경 위에는 컬러 로고(logo-co) */
+html[data-tone="light"] #hdr .logo .lgo-co,
+html[data-tone="unit"] #hdr .logo .lgo-co,
+html.sub-open #hdr .logo .lgo-co{display:block}
+html[data-tone="light"] #hdr .logo .lgo-wh,
+html[data-tone="unit"] #hdr .logo .lgo-wh,
+html.sub-open #hdr .logo .lgo-wh{display:none}
+html.mnav-open #hdr .logo .lgo-co{display:none}
+html.mnav-open #hdr .logo .lgo-wh{display:block}
 </style>
 </head>
 <body>
@@ -1698,8 +1698,7 @@ html.sub-open #subApp{display:block}
       </div>
       <div class="foot-brand">
         <div class="logo">
-          <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M28 0 4 20l24 20h10L14 20 38 0z"/><path d="M40 4 22 20l18 16h6L28 20 46 4z" opacity=".55"/></svg>
-          <span class="lgo-t"><em>ALL NEW</em><strong><span>CHAMPIONS</span><span>CITY</span></strong></span>
+          <img src="assets/logo-wh.svg" alt="ALL NEW CHAMPIONS CITY" width="622" height="162">
         </div>
         <a class="tel" href="tel:1800-6589">대표문의 1800-6589</a>
       </div>
@@ -2839,9 +2838,9 @@ html.sub-open #subApp{display:block}
 <!-- ================= 헤더 ================= -->
 <header id="hdr">
   <div class="hd-in">
-    <div class="logo">
-      <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M28 0 4 20l24 20h10L14 20 38 0z"/><path d="M40 4 22 20l18 16h6L28 20 46 4z" opacity=".55"/></svg>
-      <span class="lgo-t"><em>ALL NEW</em><strong><span>CHAMPIONS</span><span>CITY</span></strong></span>
+    <div class="logo" role="img" aria-label="ALL NEW 챔피언스시티">
+      <img class="lgo-co" src="assets/logo-co.svg" alt="" width="622" height="162">
+      <img class="lgo-wh" src="assets/logo-wh.svg" alt="" width="622" height="162">
     </div>
 
     <nav class="gnb" aria-label="주요 메뉴">
@@ -2958,8 +2957,7 @@ html.sub-open #subApp{display:block}
 <div id="reservePage" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
   <div class="rp-bar">
     <div class="logo">
-      <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M28 0 4 20l24 20h10L14 20 38 0z"/><path d="M40 4 22 20l18 16h6L28 20 46 4z" opacity=".55"/></svg>
-      <span class="lgo-t"><em>ALL NEW</em><strong><span>CHAMPIONS</span><span>CITY</span></strong></span>
+      <img src="assets/logo-co.svg" alt="ALL NEW CHAMPIONS CITY" width="622" height="162">
     </div>
     <a class="rp-tel" href="tel:1800-6589">대표문의 1800-6589</a>
     <button class="rp-close" id="rpClose" type="button">
