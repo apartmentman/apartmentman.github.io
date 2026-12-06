@@ -191,8 +191,7 @@ body.scrolled .topbar{max-height:0;min-height:0;height:0;padding-top:0;padding-b
 .hero-cta .btn.line{flex:0 0 auto;padding:0 18px;font-family:var(--serif);font-size:14.5px;letter-spacing:.02em}
 
 .hero-stats{
-  position:relative;z-index:2;width:100%;max-width:var(--max);margin:26px auto 0;
-  padding:0 var(--pad);
+  position:relative;z-index:2;width:100%;margin:24px 0 0;padding:0;
   display:grid;grid-template-columns:repeat(3,1fr);
   border-top:1px solid rgba(255,255,255,.18);
 }
@@ -505,7 +504,7 @@ footer{background:#070c17;color:rgba(255,255,255,.55);padding:40px 0 calc(28px +
   .brand-ko{font-size:16px}
   .hero{min-height:100vh;padding-bottom:56px}
   .hero-bg img{object-position:50% 46%}
-  .hero-stats{margin-top:40px;max-width:640px;margin-left:0}
+  .hero-stats{margin-top:34px;max-width:620px}
   .hero-stats li{padding:18px 8px 0;text-align:left}
   .hero-stats .t{font-size:11.5px;letter-spacing:.06em}
   .hero-cta{margin-top:32px}
