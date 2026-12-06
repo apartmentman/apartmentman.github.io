@@ -67,24 +67,7 @@
   var ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(FORMSUBMIT_EMAIL);
 
   var form = $("#reservationForm");
-  var dateInput = $("#rDate");
   var submitBtn = $("#submitBtn");
-
-  function todayISO() {
-    var d = new Date();
-    return d.getFullYear() + "-" +
-      String(d.getMonth() + 1).padStart(2, "0") + "-" +
-      String(d.getDate()).padStart(2, "0");
-  }
-  function prettyDate(iso) {
-    if (!iso) return "-";
-    var p = iso.split("-");
-    var w = ["일", "월", "화", "수", "목", "금", "토"][new Date(iso + "T00:00:00").getDay()];
-    return p[0] + "." + p[1] + "." + p[2] + " (" + w + ")";
-  }
-  if (dateInput) {
-    dateInput.min = todayISO();
-  }
 
   // 연락처 자동 하이픈
   var phone = $("#rPhone");
@@ -106,7 +89,7 @@
     if (fld) fld.classList.toggle("invalid", !!on);
   }
   function clearErrs() {
-    ["name", "phone", "type", "date", "consent"].forEach(function (n) { setErr(n, false); });
+    ["name", "phone", "type", "consent"].forEach(function (n) { setErr(n, false); });
   }
 
   function collect() {
@@ -115,7 +98,6 @@
       name: (fd.get("name") || "").toString().trim(),
       phone: (fd.get("phone") || "").toString().trim(),
       unitType: (fd.get("unitType") || "").toString().trim(),
-      visitDate: (fd.get("visitDate") || "").toString().trim(),
       message: (fd.get("message") || "").toString().trim(),
       consent: fd.get("consent") ? "동의" : "미동의"
     };
@@ -127,7 +109,6 @@
     if (d.name.length < 2) { setErr("name", true); ok = false; }
     if (!/^01[016789]-?\d{3,4}-?\d{4}$/.test(d.phone.replace(/\s/g, ""))) { setErr("phone", true); ok = false; }
     if (!d.unitType) { setErr("type", true); ok = false; }
-    if (!d.visitDate || d.visitDate < todayISO()) { setErr("date", true); ok = false; }
     if (d.consent !== "동의") { setErr("consent", true); ok = false; }
     if (!ok) {
       var first = $(".fld.invalid");
@@ -205,12 +186,11 @@
       if (label) label.textContent = "접수 중입니다";
 
       var payload = {
-        _subject: "광주 센테니얼 아이파크 방문예약 · " + d.name + " · " + d.visitDate,
+        _subject: "광주 센테니얼 아이파크 방문예약 · " + d.name,
         _template: "table",
         성함: d.name,
         연락처: d.phone,
         관심타입: d.unitType,
-        방문희망일: prettyDate(d.visitDate),
         문의사항: d.message || "-",
         개인정보동의: d.consent,
         접수페이지: "centennial-ipark"
@@ -232,8 +212,7 @@
           rows: [
             ["성함", d.name],
             ["연락처", d.phone],
-            ["관심 타입", d.unitType],
-            ["방문 희망일", prettyDate(d.visitDate)]
+            ["관심 타입", d.unitType]
           ]
         });
         form.reset();
@@ -247,8 +226,7 @@
           rows: [
             ["성함", d.name],
             ["연락처", d.phone],
-            ["관심 타입", d.unitType],
-            ["방문 희망일", prettyDate(d.visitDate)]
+            ["관심 타입", d.unitType]
           ]
         });
       }).finally(function () {
