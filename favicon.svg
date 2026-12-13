@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="아파트맨">
+  <title>아파트맨 — 광주 아파트 분양</title>
+  <rect width="64" height="64" rx="15" fill="#0E2540"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#C6A664" stroke-opacity=".45" stroke-width=".75"/>
+  <circle cx="45.5" cy="20" r="5.4" fill="#C6A664"/>
+  <g fill="#F6F1E6">
+    <rect x="10.5" y="33.5" width="10.1" height="15"/>
+    <rect x="21" y="26.5" width="10.6" height="22"/>
+    <rect x="32" y="19" width="11.1" height="29.5"/>
+    <rect x="43.5" y="30.5" width="9.1" height="18"/>
+  </g>
+  <rect x="32" y="19" width="11.1" height="2.2" fill="#D6B980"/>
+  <g stroke="#D6CDBA" stroke-width=".5">
+    <line x1="34.9" y1="23" x2="34.9" y2="48.5"/>
+    <line x1="37.8" y1="23" x2="37.8" y2="48.5"/>
+    <line x1="40.7" y1="23" x2="40.7" y2="48.5"/>
+  </g>
+  <rect x="9.5" y="48.5" width="45" height="2.7" fill="#C6A664"/>
+</svg>
