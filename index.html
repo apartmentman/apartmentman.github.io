@@ -6,13 +6,13 @@
 <meta name="naver-site-verification" content="a40bc2ed7b0b89fa67385b493139ade7b858bca8" />
 <title>광주·전남 분양정보 포털 | 주요 신축 분양가·평면·모델하우스 안내</title>
 <meta name="description" content="광주·전남 신축 분양정보 포털. 챔피언스시티·첨단3지구 제일풍경채·무등산 아이파크 스카이포레·송암공원 중흥S클래스 SK VIEW 공식 분양 정보와 모델하우스 안내 1800-6589." />
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<meta name="theme-color" content="#0E2540" />
+<link rel="icon" href="/favicon.ico?v=20261214" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261214" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261214" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261214" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=20261214" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261214" />
+<meta name="theme-color" content="#2563EB" />
 <meta property="og:title" content="광주·전남 분양정보 포털" />
 <meta property="og:description" content="챔피언스시티·제일풍경채 A6·무등산 아이파크 스카이포레·송암공원 SK VIEW. 현장별 분양가와 평면, 모델하우스 안내를 한 곳에서. 1800-6589." />
 <meta property="og:type" content="website" />
@@ -195,7 +195,9 @@
   /* ── 헤더 ── */
   .hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .hdr > .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
-  .brand{display:flex;flex-direction:column;gap:3px;flex:none;padding:4px 0}
+  .brand{display:flex;align-items:center;gap:10px;flex:none;padding:4px 0}
+  .brand-mark{flex:none;width:38px;height:38px;display:block}
+  .brand-txt{display:flex;flex-direction:column;gap:3px}
   .brand-name{font-family:var(--serif);font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--navy);line-height:1.1}
   .brand-sub{font-size:9.5px;letter-spacing:.24em;color:var(--gold-ink);font-weight:600;text-transform:uppercase}
   .nav{display:flex;align-items:center;gap:26px;margin-left:auto}
@@ -428,6 +430,8 @@
     .topbar-r .blog{display:none}
     .topbar-r .ig{display:none}
     .topbar-r .sep{display:none}
+    .brand-mark{width:32px;height:32px}
+    .brand{gap:8px}
     .brand-name{font-size:20px}
     .brand-sub{font-size:8.5px;letter-spacing:.2em}
     .btn-tel{padding:12px 14px;font-size:13px}
@@ -480,9 +484,16 @@
 
 <header class="hdr" id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="홈으로">
-      <span class="brand-name">광주·전남 분양포털</span>
-      <span class="brand-sub">Gwangju · Jeonnam Presale Portal</span>
+    <a class="brand" href="#top" aria-label="광주·전남 분양포털 홈으로">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+        <rect width="128" height="128" rx="28" fill="#2563EB"/>
+        <path d="M64 22 C43 22 26 39 26 60 C26 84 56 104 62 107.5 C63.2 108.2 64.8 108.2 66 107.5 C72 104 102 84 102 60 C102 39 85 22 64 22 Z" fill="#FFFFFF"/>
+        <path d="M46 63 L64 47 L82 63 V77 H71 V65 H57 V77 H46 Z" fill="#2563EB"/>
+      </svg>
+      <span class="brand-txt">
+        <span class="brand-name">광주·전남 분양포털</span>
+        <span class="brand-sub">Gwangju · Jeonnam Presale Portal</span>
+      </span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#sites">분양 단지</a>
