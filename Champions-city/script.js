@@ -77,10 +77,45 @@ document.querySelectorAll(".plan-tab").forEach((btn) => {
 
 const form = document.getElementById("reserveForm");
 if (form) {
-  form.addEventListener("submit", () => {
-    const status = document.getElementById("formStatus");
-    if (status) {
-      status.textContent = "방문예약 접수를 전송 중입니다. 잠시만 기다려 주세요...";
+  /* Google Apps Script 웹앱으로 접수 (FormSubmit 은 Cloudflare 봇 차단 403) */
+  const RESERVATION_ENDPOINT = "https://script.google.com/macros/s/AKfycbyAYxWrnKOfKm80mg0H-g2mHyw7LARbAmCsqJEgHjDoFHV6Yhil_04QSLHeY1WFv7UA6g/exec";
+  const status = document.getElementById("formStatus");
+  const setStatus = (t) => { if (status) status.textContent = t; };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const fd = new FormData(form);
+    const payload = {
+      _subject: "[챔피언스시티 1차] 신규 방문예약 접수 - " + (fd.get("성함") || ""),
+      _template: "table",
+      이름: fd.get("성함") || "",
+      연락처: fd.get("연락처") || "",
+      관심평형: fd.get("관심평형") || "",
+      방문희망일: fd.get("방문희망일") || "미지정",
+      문의사항: fd.get("문의사항") || "-",
+      개인정보동의: "동의",
+      접수페이지: "챔피언스시티 1차 (apartmentman.github.io/Champions-city)"
+    };
+    if (btn) btn.disabled = true;
+    setStatus("방문예약 접수를 전송 중입니다. 잠시만 기다려 주세요...");
+    try {
+      const res = await fetch(RESERVATION_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const raw = await res.text();
+      let reply = null;
+      try { reply = raw ? JSON.parse(raw) : null; } catch (err) { reply = null; }
+      if (!reply || (reply.success !== true && reply.success !== "true")) throw new Error("접수 확인 실패");
+      setStatus("방문예약이 정상 접수되었습니다. 담당자가 확인 후 연락드립니다.");
+      form.reset();
+    } catch (err) {
+      setStatus("접수가 완료되지 않았습니다. 1800-6589 로 전화 주시면 바로 예약을 도와드립니다.");
+    } finally {
+      if (btn) btn.disabled = false;
     }
   });
 }
